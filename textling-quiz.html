@@ -3,189 +3,98 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>텍스트언어학 퀴즈 대비 (모바일)</title>
+<title>텍스트언어학 퀴즈 대비 (교수님 슬라이드 원문 기반)</title>
 <style>
   :root {
-    --bg: #f8fafc;
-    --card: #ffffff;
-    --ink: #0f172a;
-    --muted: #64748b;
-    --border: #e2e8f0;
-    --blue: #2563eb;
-    --blue-soft: #eff6ff;
-    --purple: #7c3aed;
-    --purple-soft: #f5f3ff;
-    --green: #16a34a;
-    --green-soft: #dcfce7;
-    --red: #dc2626;
-    --red-soft: #fee2e2;
-    --amber: #d97706;
-    --amber-soft: #fef3c7;
+    --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #64748b; --border: #e2e8f0;
+    --blue: #2563eb; --blue-soft: #eff6ff; --purple: #7c3aed; --purple-soft: #f5f3ff;
+    --green: #16a34a; --green-soft: #dcfce7; --red: #dc2626; --red-soft: #fee2e2;
+    --amber: #d97706; --amber-soft: #fef3c7;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    line-height: 1.55;
-    padding-bottom: 48px;
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.56; padding-bottom: 52px;
   }
   header {
     position: sticky; top: 0; z-index: 30;
-    background: rgba(255,255,255,0.95);
-    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
   }
-  .hdr-inner {
-    max-width: 580px; margin: 0 auto;
-    padding: 12px 14px 8px;
-  }
-  .hdr-top {
-    display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    margin-bottom: 10px;
-  }
-  .brand { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+  .hdr-inner { max-width: 600px; margin: 0 auto; padding: 11px 12px 8px; }
+  .hdr-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .brand { font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; }
   .sub { font-size: 11.5px; color: var(--muted); }
-  .tabs {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
-  }
+  .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
   .tab-btn {
-    border: 1.5px solid var(--border);
-    background: #fff;
-    color: #334155;
-    font-weight: 700;
-    font-size: 13px;
-    padding: 9px 6px;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: 0.15s;
+    border: 1.5px solid var(--border); background: #fff; color: #334155;
+    font-weight: 700; font-size: 12px; padding: 8px 3px; border-radius: 9px; cursor: pointer;
   }
-  .tab-btn.active {
-    background: var(--blue);
-    border-color: var(--blue);
-    color: #fff;
-  }
-  main {
-    max-width: 580px;
-    margin: 0 auto;
-    padding: 14px;
-  }
+  .tab-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  main { max-width: 600px; margin: 0 auto; padding: 13px; }
   .hidden { display: none !important; }
   .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 16px;
-    margin-bottom: 12px;
-    box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+    background: var(--card); border: 1px solid var(--border); border-radius: 15px;
+    padding: 15px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(15,23,42,0.04);
   }
-  .badge {
-    display: inline-block;
-    font-size: 11.5px; font-weight: 700;
-    padding: 3px 9px; border-radius: 999px;
-    margin-bottom: 8px;
-  }
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; margin-bottom: 7px; }
   .badge.blue { background: var(--blue-soft); color: var(--blue); }
   .badge.purple { background: var(--purple-soft); color: var(--purple); }
   .badge.amber { background: var(--amber-soft); color: #92400e; }
   .badge.green { background: var(--green-soft); color: #166534; }
-  h2 { font-size: 17px; margin: 0 0 8px; letter-spacing: -0.02em; }
-  h3 { font-size: 14.5px; margin: 14px 0 6px; color: #1e293b; }
-  p { margin: 6px 0; font-size: 14px; }
-  ul { margin: 6px 0; padding-left: 18px; font-size: 13.8px; }
+  h2 { font-size: 16.5px; margin: 0 0 8px; letter-spacing: -0.02em; }
+  h3 { font-size: 14px; margin: 13px 0 5px; color: #1e293b; border-left: 3px solid var(--blue); padding-left: 7px; }
+  p { margin: 5px 0; font-size: 13.7px; }
+  ul { margin: 5px 0; padding-left: 18px; font-size: 13.5px; }
   li { margin-bottom: 5px; }
   .cheat-box {
-    background: #f8fafc;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 12px;
-    padding: 11px 13px;
-    margin: 10px 0;
-    font-size: 13.5px;
+    background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 11px;
+    padding: 10px 12px; margin: 9px 0; font-size: 13.2px;
   }
   .cloze {
-    display: inline-block;
-    background: #e2e8f0;
-    color: var(--ink);
-    font-weight: 800;
-    padding: 1px 6px;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: 0.15s;
+    display: inline-block; background: #e2e8f0; color: var(--ink);
+    font-weight: 800; padding: 1px 6px; border-radius: 5px; cursor: pointer;
   }
-  body.blind-mode .cloze:not(.revealed) {
-    color: transparent;
-    background: #1e293b;
-    user-select: none;
-  }
+  body.blind-mode .cloze:not(.revealed) { color: transparent; background: #1e293b; user-select: none; }
   .toggle-bar {
     display: flex; justify-content: space-between; align-items: center;
-    background: #eff6ff; border: 1px solid #bfdbfe;
-    border-radius: 12px; padding: 10px 13px; margin-bottom: 12px;
-    font-size: 13px; font-weight: 700; color: #1e40af;
+    background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px;
+    padding: 10px 13px; margin-bottom: 10px; font-size: 13px; font-weight: 700; color: #1e40af;
   }
-  .pill-btn {
-    border: none; border-radius: 8px;
-    padding: 7px 12px; font-size: 12.5px; font-weight: 700;
-    cursor: pointer;
-  }
+  .pill-btn { border: none; border-radius: 8px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
   .pill-btn.primary { background: var(--blue); color: #fff; }
   .pill-btn.ghost { background: #e2e8f0; color: #334155; }
   .pill-btn.amber { background: var(--amber); color: #fff; }
-
-  /* Quiz UI */
   .score-bar {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
-    background: #fff; border: 1px solid var(--border); border-radius: 14px;
-    padding: 11px 14px; margin-bottom: 12px;
+    background: #fff; border: 1px solid var(--border); border-radius: 13px; padding: 10px 13px; margin-bottom: 12px;
   }
-  .score-main { font-size: 14px; font-weight: 800; }
-  .prog-track {
-    width: 100%; height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 6px;
-  }
+  .score-main { font-size: 13.5px; font-weight: 800; }
+  .prog-track { width: 100%; height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 4px; }
   .prog-fill { height: 100%; background: var(--blue); width: 0%; transition: width 0.25s; }
-  .q-card {
-    background: #fff; border: 1px solid var(--border); border-radius: 16px;
-    padding: 16px; margin-bottom: 12px;
-  }
-  .q-meta {
-    display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
-  }
-  .q-text { font-size: 15px; font-weight: 700; margin-bottom: 12px; line-height: 1.5; }
-  .opts { display: flex; flex-direction: column; gap: 8px; }
-  .opts.ox { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .q-card { background: #fff; border: 1px solid var(--border); border-radius: 15px; padding: 15px; margin-bottom: 11px; }
+  .q-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
+  .q-text { font-size: 14.6px; font-weight: 700; margin-bottom: 11px; line-height: 1.5; }
+  .opts { display: flex; flex-direction: column; gap: 7px; }
+  .opts.ox { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
   .opt-btn {
-    text-align: left; width: 100%; min-height: 46px;
-    padding: 11px 13px; border-radius: 11px;
-    border: 1.5px solid var(--border); background: #fff;
-    color: var(--ink); font-size: 14px; font-weight: 500;
-    line-height: 1.45; cursor: pointer; transition: 0.12s;
+    text-align: left; width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 10px;
+    border: 1.5px solid var(--border); background: #fff; color: var(--ink);
+    font-size: 13.7px; font-weight: 500; line-height: 1.45; cursor: pointer;
   }
   .opts.ox .opt-btn { text-align: center; font-size: 18px; font-weight: 800; }
-  .opt-btn:active { transform: scale(0.99); }
   .opt-btn.correct { background: var(--green-soft); border-color: var(--green); color: #14532d; font-weight: 700; }
   .opt-btn.wrong { background: var(--red-soft); border-color: var(--red); color: #7f1d1d; }
   .opt-btn:disabled { cursor: default; opacity: 0.96; }
-
-  .short-wrap { display: flex; gap: 8px; flex-wrap: wrap; }
-  .short-input {
-    flex: 1; min-width: 170px;
-    padding: 11px 12px; font-size: 14.5px;
-    border: 1.5px solid var(--border); border-radius: 10px;
-    outline: none;
-  }
+  .short-wrap { display: flex; gap: 7px; flex-wrap: wrap; }
+  .short-input { flex: 1; min-width: 155px; padding: 10px 11px; font-size: 14px; border: 1.5px solid var(--border); border-radius: 9px; outline: none; }
   .short-input:focus { border-color: var(--blue); }
-
-  .exp-box {
-    margin-top: 11px; padding: 11px 13px; border-radius: 11px;
-    font-size: 13.5px; line-height: 1.5;
-  }
+  .exp-box { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13.2px; line-height: 1.5; }
   .exp-box.ok { background: var(--green-soft); color: #14532d; }
   .exp-box.no { background: var(--red-soft); color: #7f1d1d; }
   .exp-box.info { background: var(--blue-soft); color: #1e3a8a; }
-
-  table { width: 100%; border-collapse: collapse; font-size: 12.8px; margin-top: 6px; }
-  th, td { border: 1px solid var(--border); padding: 7px 8px; text-align: left; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 6px; }
+  th, td { border: 1px solid var(--border); padding: 6px 7px; text-align: left; }
   th { background: #f1f5f9; font-weight: 700; }
 </style>
 </head>
@@ -194,360 +103,129 @@
   <div class="hdr-inner">
     <div class="hdr-top">
       <div>
-        <div class="brand">텍스트언어학 퀴즈 대비</div>
-        <div class="sub">12/3 퀴즈 · 최근 2강 핵심정리 + 실전 모의문제</div>
+        <div class="brand">텍스트언어학 퀴즈 대비 (슬라이드 원문)</div>
+        <div class="sub">남윤주 교수 13·14강 PDF 기반 · 핵심정리 + 모의 4세트(60문항)</div>
       </div>
-      <span class="badge blue" style="margin:0;">모바일 5분컷</span>
+      <span class="badge green" style="margin:0;">원문 반영</span>
     </div>
     <div class="tabs">
-      <button class="tab-btn active" id="tabStudy" onclick="switchTab('study')">핵심정리</button>
-      <button class="tab-btn" id="tabRecent" onclick="switchTab('recent')">최근 2강 (12)</button>
-      <button class="tab-btn" id="tabAll" onclick="switchTab('all')">전체 모의 (20)</button>
+      <button class="tab-btn active" id="tab_study" onclick="switchTab('study')">정리본</button>
+      <button class="tab-btn" id="tab_set1" onclick="switchTab('set1')">모의 1</button>
+      <button class="tab-btn" id="tab_set2" onclick="switchTab('set2')">모의 2</button>
+      <button class="tab-btn" id="tab_set3" onclick="switchTab('set3')">모의 3</button>
+      <button class="tab-btn" id="tab_set4" onclick="switchTab('set4')">모의 4</button>
     </div>
   </div>
 </header>
 
 <main>
-  <!-- TAB 1: STUDY SUMMARY -->
-  <section id="paneStudy">
+  <!-- TAB 0: SLIDE-ACCURATE STUDY SUMMARY -->
+  <section id="pane_study">
     <div class="toggle-bar">
       <span>암기 테스트: 핵심 키워드 가리기</span>
       <button class="pill-btn primary" id="blindBtn" onclick="toggleBlind()">가리기 ON</button>
     </div>
-    <p class="sub" style="margin: -4px 2px 12px;">※ 가리기 ON 상태에서 검은 박스를 터치하면 정답 키워드가 보입니다.</p>
+    <p class="sub" style="margin:-3px 2px 11px;">※ 가리기 ON 상태에서 검은 박스를 터치하면 정답이 보입니다.</p>
 
-    <!-- Lecture 13 -->
     <div class="card">
-      <span class="badge purple">최근 강의 1 · 11/26</span>
-      <h2>구조-사상 이론 &amp; 초점(중심화) 이론</h2>
+      <span class="badge purple">13강 슬라이드 (19쪽)</span>
+      <h2>구조 사상 및 초점이론</h2>
 
-      <h3>① 구조-사상 이론 (Structure-Mapping · Gentner)</h3>
+      <h3>1. 배경지식의 역할과 스키마(도식)</h3>
       <ul>
-        <li>유추·은유 이해 시 이미 아는 영역(<span class="cloze" onclick="reveal(this)">기저 영역, Base</span>)에서 새 영역(<span class="cloze" onclick="reveal(this)">목표 영역, Target</span>)으로 구조를 대응.</li>
-        <li><strong>무엇을 사상하나?</strong> 색깔·크기 같은 표면적 <span class="cloze" onclick="reveal(this)">속성(Attribute)</span>이 아니라 대상 간의 <span class="cloze" onclick="reveal(this)">관계 구조(Relational Structure)</span>!</li>
-        <li>예: “원자는 태양계와 같다” → 태양의 노란색(속성 ❌)이 아니라 ‘주위를 공전한다’(관계 ⭕)를 사상.</li>
+        <li><strong>세계지식의 3가지 영향</strong>: ① 전형적 이야기 구성 기대(<span class="cloze" onclick="reveal(this)">스키마/도식</span>), ② 응집성 유지를 위한 <span class="cloze" onclick="reveal(this)">추론 정보 제공</span>, ③ <span class="cloze" onclick="reveal(this)">상황 모델</span>의 형식·내용에 영향.</li>
+        <li><strong>Bartlett 「War of the Ghosts(유령의 전쟁)」</strong> (20시간 후 회상 — 인물의 생각·동기·의도·감정 추가):
+          <ul>
+            <li><span class="cloze" onclick="reveal(this)">동화(Assimilation)</span>: 문화적 기대지평에 맞게 변화 (바다표범 사냥→고기잡이, 카누→배)</li>
+            <li><span class="cloze" onclick="reveal(this)">단순화(Leveling)</span>: 이야기 짧아지고 덜 중요한 정보 삭제 (통나무 뒤 숨기, 부상과 전쟁 종료 연결 탈락)</li>
+            <li><span class="cloze" onclick="reveal(this)">첨예화(Sharpening)</span>: 문화에 맞게 순서 변경·세부/감정 추가 (검은 것→입에 거품을 물었다/토했다)</li>
+          </ul>
+        </li>
+        <li><strong>레스토랑 스키마</strong>: 포크·계산서 언급 없이도 자연 통합 / 예외 사건(<em>테이블 밑 시한폭탄</em>) 등장 시 <strong>읽기 속도 느려지고 주의 집중</strong>.</li>
+      </ul>
+
+      <h3>2. 상황 모델과 착각 (비행기 생존자 · 모세의 착각)</h3>
+      <ul>
+        <li><strong>텍스트 기능</strong>: 상황 모델 구축 지침 제공 → ① 상황별 배경지식 자동 활성화, ② 특정 부분에 주의 집중 유도.</li>
+        <li><strong>비행기 추락 ‘생존자’ 착각</strong>: ‘생존자’의 어휘 의미가 사망과 반대임에도, 비행기 추락 스키마의 ‘사망자/피해자’ 슬롯에 연결 → <strong><span class="cloze" onclick="reveal(this)">상황 모델이 개별 단어의 어휘 의미를 무시</span>하게 해 주는 힘!</strong></li>
+        <li><strong><span class="cloze" onclick="reveal(this)">모세의 착각(Moses Illusion)</span> 기여 요인 2가지</strong>:
+          <div class="cheat-box">
+            ① 의도한 단어와 <strong>의미적 공통성↑ → 착각↑</strong> (모세 vs 노아 ⭕ / 아담은 ↓)<br>
+            ② <strong>언어적 초점 단서 → 착각↓</strong> (<em>It was Moses who...</em> / <em>There was a guy called Moses...</em>)
+          </div>
+        </li>
+      </ul>
+
+      <h3>3. 초점(Focus)과 토큰(Token) ⭐출제 1순위</h3>
+      <ul>
+        <li><strong>초점</strong>: 모델의 여러 부분에 할당된 <strong>활성화 정도를 조절</strong>.</li>
+        <li><strong><span class="cloze" onclick="reveal(this)">토큰(Token)</span></strong>: 등장인물이 모델 내에서 표현되는 <strong>정신적 자리 표시자</strong>. 초점이 맞춰진 토큰에 새 정보 연결이 쉬워짐.</li>
       </ul>
       <div class="cheat-box">
-        ⭐ <strong>체계성 원리 (<span class="cloze" onclick="reveal(this)">Systematicity Principle</span>)</strong><br>
-        고립된 개별 관계보다, 인과·의존 같은 <strong>상위 차수(higher-order) 관계로 묶인 체계적 관계망</strong>을 우선 사상함!
-      </div>
-
-      <h3>② 초점 / 중심화 이론 (Centering Theory · Grosz et al.)</h3>
-      <ul>
-        <li>인접한 두 발화(U<sub>n-1</sub>과 U<sub>n</sub>) 사이의 <span class="cloze" onclick="reveal(this)">국소적 응집성(Local coherence)</span>과 대명사 해소를 설명.</li>
-        <li><strong><span class="cloze" onclick="reveal(this)">전향적 중심 (C<sub>f</sub>)</span></strong>: 현재 문장의 개체들을 문법 역할(<strong>주어 &gt; 간접목적어 &gt; 직접목적어 &gt; 기타</strong>) 순으로 나열한 목록.</li>
-        <li><strong><span class="cloze" onclick="reveal(this)">선호 중심 (C<sub>p</sub>)</span></strong>: C<sub>f</sub> 목록에서 <strong>1등(최고 순위, 보통 주어)</strong> → 다음 문장의 유력한 화제.</li>
-        <li><strong><span class="cloze" onclick="reveal(this)">후향적 중심 (C<sub>b</sub>)</span></strong>: 앞 문장 C<sub>f</sub> 중 현재 문장에 다시 나온 <strong>가장 높은 순위의 단 1개</strong> → 앞뒤 문장을 잇는 다리(대명사가 주로 가리킴).</li>
-      </ul>
-      <div class="cheat-box">
-        ⭐ <strong>전환(Transition) 자연스러움 순서 (읽기 시간 짧은 순)</strong><br>
-        <span class="cloze" onclick="reveal(this)">Continue(유지)</span> &gt; <span class="cloze" onclick="reveal(this)">Retain(보유)</span> &gt; <span class="cloze" onclick="reveal(this)">Smooth-shift(부드러운 전환)</span> &gt; <span class="cloze" onclick="reveal(this)">Rough-shift(거친 전환)</span>
+        ⭐ <strong>초점을 높이는 언어적 장치 3가지</strong><br>
+        1. <strong><span class="cloze" onclick="reveal(this)">it-분열문</span></strong> (<em>It was the mayor who...</em>): 표준에서 벗어난 <strong>유표적 구조</strong> → 접근성·회상·재인 ↑<br>
+        2. <strong><span class="cloze" onclick="reveal(this)">소리의 크기(구어 강세)</span></strong> (<em>an ASHTRAY</em>): 큰 소리로 들으면 탐색어 반응 더 빠름<br>
+        3. <strong><span class="cloze" onclick="reveal(this)">부정관사 this</span></strong> (<em>this ashtray</em>): 뒤에 <em>end table</em>이 나와도 구어 강세나 <em>this</em>가 붙으면 <em>ashtray</em> 활성화가 높게 유지됨!
       </div>
     </div>
 
-    <!-- Lecture 14 -->
     <div class="card">
-      <span class="badge blue">최근 강의 2 · 12/1 (이번 주)</span>
-      <h2>사건인덱싱 모델 (Event-Indexing · Zwaan et al., 1995)</h2>
-      <p>CI 모델의 <strong>상황모형(Situation Model)</strong>이 머릿속에서 어떤 차원으로 실시간 색인화·갱신되는지 설명. 기본 단위는 <span class="cloze" onclick="reveal(this)">사건(Event)</span>!</p>
+      <span class="badge blue">14강 슬라이드 (48쪽)</span>
+      <h2>사건인덱싱 모델 (Event-Indexing Model)</h2>
 
-      <h3>① 상황모형 5가지 차원 — 치트키: 「<span class="cloze" onclick="reveal(this)">시·공·주·인·의</span>」</h3>
+      <h3>1. 기본 구조 &amp; 5가지 핵심 기능</h3>
+      <ul>
+        <li>사건 하나 = 5가지 핵심 기능이 코드화된 <strong>기억 노드(사건 노드)</strong> / <strong>이야기 표상 = 노드 + 연결</strong>(같은 인덱스 값 공유 시 연결).</li>
+        <li>5가지 핵심 기능: <span class="cloze" onclick="reveal(this)">시간(time)</span> · <span class="cloze" onclick="reveal(this)">주인공(protagonists)</span> · <span class="cloze" onclick="reveal(this)">인과(causation)</span> · <span class="cloze" onclick="reveal(this)">공간(space)</span> · <span class="cloze" onclick="reveal(this)">동기/목표(motivation)</span>.</li>
+        <li><strong>불연속성</strong> 발생 시 현재 사건 노드 <strong>비활성화</strong> + 새 노드 활성화 → <strong>추가 처리 비용 발생</strong>.</li>
+      </ul>
+
+      <h3>2. 슬라이드 핵심 실험 총정리 ⭐</h3>
       <table>
-        <thead><tr><th>차원</th><th>원어</th><th>변화(불연속) 예시</th></tr></thead>
+        <thead><tr><th>차원</th><th>슬라이드 실험 / 예시</th><th>핵심 결과</th></tr></thead>
         <tbody>
-          <tr><td><strong>시간</strong></td><td>Time</td><td>“잠시 후” vs “한 시간 뒤 / 며칠 뒤”</td></tr>
-          <tr><td><strong>공간</strong></td><td>Space</td><td>인물이 다른 방·다른 도시로 이동</td></tr>
-          <tr><td><strong>주인공</strong></td><td>Protagonist</td><td>초점이 새 인물/개체로 전환</td></tr>
-          <tr><td><strong>인과성</strong></td><td>Causality</td><td>앞 사건과 인과적 연결 단절</td></tr>
-          <tr><td><strong>의도성</strong></td><td>Intentionality</td><td>주인공의 목표 변화·달성 여부 (미달성 목표가 더 활성!)</td></tr>
+          <tr><td><strong>시간</strong></td><td>Zwaan(1996) 모리스 미술관(<em>beaming</em>)<br>Claus &amp; Kelter(2006) 하이케·프랑크(5분 vs 3시간)</td><td>시간 도약↑ → 이전 노드 활성화↓ / 표면 거리가 아닌 <strong>이야기 속 실제 경과 시간</strong>이 영향.<br>기본 전략: 설명 순서=발생 순서 (<em>before/after</em> 역순 시 추가 처리 시간 필요).</td></tr>
+          <tr><td><strong>연결</strong></td><td>Zwaan, Langston et al.(1995) 황제·세 딸·용</td><td>읽은 집단만 인덱스 공유 동사 쌍(<strong>dragging–crying</strong>)을 함께 범주화.</td></tr>
+          <tr><td><strong>공간</strong></td><td>윌버의 연구센터(리셉션→도서관→실험실)</td><td>가상 공간 내부 표상 구축·일관성 가정 / 불일치 공간 정보 처리 어려움.</td></tr>
+          <tr><td><strong>주인공</strong></td><td>Bower &amp; Morrow(1990) 시각 관점<br>Terri(테니스) · Carrol(스파게티 <em>dump</em>)</td><td>주인공이 있는 방 물건 활성화↑ / <strong>감정 상태</strong>(Terri) · <strong>성격</strong>(Carrol)까지 모델링!</td></tr>
+          <tr><td><strong>동기</strong></td><td>지미(Jimmy) 자전거·농구공 (<em>Think aloud</em>)</td><td><strong><span class="cloze" onclick="reveal(this)">목표 실패 조건</span></strong>(엄마 거절)에서 상위 목표(자전거)를 더 많이 언급(축적·유지).</td></tr>
         </tbody>
       </table>
 
-      <h3>② 핵심 가설 2가지 ⭐시험 1순위</h3>
-      <div class="cheat-box">
-        1. <strong><span class="cloze" onclick="reveal(this)">처리 부하 가설</span> (실시간 읽기)</strong>: 이전 사건과 공유 차원이 <strong>적을수록</strong>(변화·단절이 많을수록) 상황모형 갱신 비용 증가 → <strong>읽기 시간 길어짐</strong>.<br><br>
-        2. <strong><span class="cloze" onclick="reveal(this)">기억 조직 가설</span> (장기기억)</strong>: 두 사건이 공유하는 차원이 <strong>많을수록</strong> 기억 네트워크 연결 강도 강화 → <strong>회상·재인 잘됨</strong>.
-      </div>
-    </div>
-
-    <!-- Quick Recap of earlier post-midterm -->
-    <div class="card">
-      <span class="badge green">앞 강의 빠른 복습 · CI &amp; 안구운동</span>
-      <h2>구성-통합(CI) 모델 &amp; 안구운동추적기법</h2>
+      <h3>3. 인과성 (Causation) &amp; 기억 수행도 ⭐최다 출제!</h3>
       <ul>
-        <li><strong>CI 3수준</strong>: <span class="cloze" onclick="reveal(this)">표면구조</span>(어순·단기) → <span class="cloze" onclick="reveal(this)">텍스트기반</span>(명제망) → <span class="cloze" onclick="reveal(this)">상황모형</span>(배경지식 통합·장기기억 최강).</li>
-        <li><strong><span class="cloze" onclick="reveal(this)">구성 단계</span></strong>: 상향식(bottom-up), 맥락 무관하게 다의어·연상 명제 무차별 활성화.</li>
-        <li><strong><span class="cloze" onclick="reveal(this)">통합 단계</span></strong>: 확산 활성화 + <strong>억제(inhibition)</strong>로 맥락 부적합 의미 제거 후 수렴.</li>
-        <li><strong>안구운동</strong>: 정보 추출=<span class="cloze" onclick="reveal(this)">고정(Fixation)</span> / 이동·정보억제=<span class="cloze" onclick="reveal(this)">도약(Saccade)</span> / 뒤로 되돌아감=<span class="cloze" onclick="reveal(this)">회귀(Regression)</span>.</li>
-        <li><strong>지표 구분</strong>: 초기 어휘 처리(최초고정시간·주시시간) vs 후기 통합·재분석(<strong>회귀·총읽기시간</strong>). 예측성 높은 짧은 기능어는 자주 건너뜀(skipping)!</li>
+        <li><strong>인과 관계 = 서사를 묶는 접착제</strong>. CI 모델(논항 중복)과 달리 <strong>높은 응결성 ≠ 높은 응집성</strong>! (예: <em>언덕 위 도시… → Linus의 안전 담요는 세탁 필요</em>)</li>
+        <li><strong>독자 분석 2기준</strong>: ① 나중 사건의 원인인가? ② 이전 사건의 결과인가?</li>
+        <li><strong><span class="cloze" onclick="reveal(this)">상황 필수성 휴리스틱</span></strong>: A가 없으면 B도 없고(필요), A가 B를 일으키기에 충분하면(충분) A는 B의 원인 (티미 형 폭행 → 멍).</li>
+        <li><strong><span class="cloze" onclick="reveal(this)">중심 인과 사슬</span></strong>: 사슬 밖 사건(신데렐라 결혼 후 새엄마·언니 결말)은 기억에 덜 남음.</li>
       </ul>
-      <div class="cheat-box" style="margin-bottom:0;">
-        💡 <strong>오늘 수업 예습 한 줄 (구조 구축 프레임워크 · Gernsbacher)</strong>: 토대 놓기(Laying a foundation) → 사상(Mapping) → 전환(Shifting) / 기제: 향상(Enhancement)과 억제(Suppression).
+      <div class="cheat-box">
+        ⭐ <strong>티미의 멍 3수준 실험 (고 / 중 / 저 응집성)</strong><br>
+        ① 고(형이 때림→멍) / ② 중(자전거 탐→멍: <strong><span class="cloze" onclick="reveal(this)">교량추론</span></strong> 필요) / ③ 저(이웃집 놀러감→멍: 경로 부재·독립 저장)<br>
+        • <strong>기억 수행도</strong>: <strong><span class="cloze" onclick="reveal(this)">② &gt; ① ≒ ③</span></strong> (이유: <strong><span class="cloze" onclick="reveal(this)">처리 깊이</span></strong> — 정신적 노력을 더 쏟을수록 기억 강화!)<br>
+        • <strong><span class="cloze" onclick="reveal(this)">정교화(Elaboration)</span> 조건</strong>: 두 문장 사이 문장을 직접 쓰게 하면 고·중·저 무관하게 모두 잘 기억 + <strong>24시간 후에도 즉시 테스트 수준 회상!</strong>
       </div>
     </div>
   </section>
 
-  <!-- TAB 2: RECENT 2 LECTURES QUIZ -->
-  <section id="paneRecent" class="hidden">
-    <div class="score-bar">
-      <div class="score-main" id="scoreRecent">최근 2강 집중: 0 / 12 완료 (정답 0)</div>
-      <div style="display:flex; gap:6px;">
-        <button class="pill-btn amber" onclick="retryWrong('recent')">오답만</button>
-        <button class="pill-btn ghost" onclick="resetQuiz('recent')">초기화</button>
-      </div>
-      <div class="prog-track"><div class="prog-fill" id="progRecent"></div></div>
-    </div>
-    <div id="listRecent"></div>
-  </section>
-
-  <!-- TAB 3: FULL 20Q MOCK QUIZ -->
-  <section id="paneAll" class="hidden">
-    <div class="score-bar">
-      <div class="score-main" id="scoreAll">전체 모의: 0 / 20 완료 (정답 0)</div>
-      <div style="display:flex; gap:6px;">
-        <button class="pill-btn amber" onclick="retryWrong('all')">오답만</button>
-        <button class="pill-btn ghost" onclick="resetQuiz('all')">초기화</button>
-      </div>
-      <div class="prog-track"><div class="prog-fill" id="progAll"></div></div>
-    </div>
-    <div id="listAll"></div>
-  </section>
+  <!-- QUIZ PANES (SETS 1~4) -->
+  <section id="pane_set1" class="hidden"></section>
+  <section id="pane_set2" class="hidden"></section>
+  <section id="pane_set3" class="hidden"></section>
+  <section id="pane_set4" class="hidden"></section>
 </main>
 
 <script>
-const RECENT_QS = [
-  {
-    id: "R1", type: "mc", topic: "구조-사상",
-    q: "Gentner의 구조-사상 이론에서 유추(‘원자는 태양계와 같다’)를 이해할 때 사람들이 가장 우선적으로 사상(mapping)하는 것은?",
-    opts: ["두 대상의 색깔·크기 같은 표면적 속성", "두 대상의 발음과 어휘 형태적 유사성", "상위 차수 관계로 묶인 체계적인 관계 구조", "문장에서 가장 먼저 등장하는 주어 명사"],
-    ans: 2,
-    exp: "구조-사상 이론에서는 표면 속성(attribute)보다 대상 간의 관계 구조(relational structure), 특히 체계성 원리에 따라 상위 관계로 연결된 관계망을 우선 사상합니다."
-  },
-  {
-    id: "R2", type: "mc", topic: "구조-사상",
-    q: "Gentner의 ‘체계성 원리(Systematicity Principle)’에 대한 설명으로 가장 옳은 것은?",
-    opts: ["고립된 개별 관계보다 인과·의존 등 상위 관계로 연결된 체계적 관계망을 우선 사상한다.", "표면 속성이 3개 이상 일치해야만 관계 사상이 일어난다.", "텍스트에 나온 단어 순서대로 1:1 대응시킨다.", "기저 영역의 정보는 목표 영역으로 절대 전이되지 않는다."],
-    ans: 0,
-    exp: "체계성 원리: 서로 떨어져 있는 단순 관계보다 인과 관계 등 상위 차수(higher-order) 관계로 묶여 있는 ‘체계’를 통째로 사상하려는 경향입니다."
-  },
-  {
-    id: "R3", type: "mc", topic: "초점/중심화",
-    q: "중심화 이론(Centering Theory)에서 이전 발화(Uₙ₋₁)의 전향적 중심(Cf) 중 현재 발화(Uₙ)에 실현된 가장 높은 순위의 개체로, 앞뒤 문장을 잇는 다리 역할을 하는 것은?",
-    opts: ["전향적 중심 (Cf)", "선호 중심 (Cp)", "후향적 중심 (Cb)", "거시 중심 (Cm)"],
-    ans: 2,
-    exp: "후향적 중심(Cb, Backward-looking center)은 이전 발화와 현재 발화를 연결하는 단 하나의 중심 개체이며, 대명사가 가장 자연스럽게 가리키는 대상입니다."
-  },
-  {
-    id: "R4", type: "mc", topic: "초점/중심화",
-    q: "중심화 이론에서 담화의 국소적 응집성이 가장 높아 처리 부담(읽기 시간)이 가장 적은 순서대로 바르게 나열된 것은?",
-    opts: ["Continue → Retain → Smooth-shift → Rough-shift", "Retain → Continue → Smooth-shift → Rough-shift", "Continue → Smooth-shift → Retain → Rough-shift", "Smooth-shift → Continue → Retain → Rough-shift"],
-    ans: 0,
-    exp: "전환 선호 순서: Continue(유지) > Retain(보유) > Smooth-shift(부드러운 전환) > Rough-shift(거친 전환). Continue가 가장 자연스럽고 읽기 시간이 짧습니다."
-  },
-  {
-    id: "R5", type: "mc", topic: "초점/중심화",
-    q: "중심화 이론에서 현재 문장(Uₙ)의 전향적 중심(Cf) 목록을 서열화할 때 일반적으로 가장 높은 순위를 차지하여 선호 중심(Cp)이 되는 문법적 역할은?",
-    opts: ["부사어", "직접목적어", "주어", "관형어"],
-    ans: 2,
-    exp: "Cf 목록은 보통 [주어 > 간접목적어 > 직접목적어 > 기타] 순으로 서열화되며, 가장 높은 순위(보통 주어)가 선호 중심(Cp)이 됩니다."
-  },
-  {
-    id: "R6", type: "mc", topic: "사건인덱싱",
-    q: "Zwaan 등의 사건인덱싱 모델(Event-Indexing Model)에서 독자가 상황모형을 갱신할 때 추적하는 5가지 차원이 아닌 것은?",
-    opts: ["시간 (Time)", "공간 (Space)", "의도성/목표 (Intentionality)", "통사성/어순 (Syntax)"],
-    ans: 3,
-    exp: "5가지 차원 치트키 = [시·공·주·인·의]: 시간(Time), 공간(Space), 주인공/개체(Protagonist), 인과성(Causality), 의도성/목표(Intentionality)."
-  },
-  {
-    id: "R7", type: "mc", topic: "사건인덱싱",
-    q: "사건인덱싱 모델의 ‘처리 부하 가설(Processing-Load Hypothesis)’에 따라 읽기 시간이 가장 길어지는 경우는?",
-    opts: ["같은 주인공이 같은 방에서 이어서 행동할 때", "이전 사건의 원인이 곧바로 결과로 이어질 때", "‘며칠 뒤, 다른 도시에서, 새로운 인물이’처럼 여러 차원에서 동시에 불연속이 일어날 때", "주인공의 기존 목표가 그대로 유지될 때"],
-    ans: 2,
-    exp: "공유하는 차원이 적고 변화(불연속)가 많을수록 상황모형을 대폭 갱신해야 하므로 처리 부하(읽기 시간)가 크게 증가합니다."
-  },
-  {
-    id: "R8", type: "mc", topic: "사건인덱싱",
-    q: "사건인덱싱 모델의 ‘기억 조직 가설(Memory-Organization Hypothesis)’에 대한 설명으로 옳은 것은?",
-    opts: ["두 사건이 공유하는 차원이 많을수록 장기기억 속에서 더 강하게 연결된다.", "시간 차원이 바뀔수록 두 사건의 기억 연결이 강해진다.", "사건인덱싱 모델은 상황모형이 아니라 표면구조(정확한 어순)만 다룬다.", "주인공이 이미 달성한 목표가 미달성 목표보다 항상 더 강하게 활성화된다."],
-    ans: 0,
-    exp: "기억 조직 가설: 공유하는 차원이 많을수록 장기기억 연결이 강해집니다. 또한 의도성 차원에서는 보통 ‘아직 달성되지 않은 목표’가 기억에서 더 높게 활성화됩니다."
-  },
-  {
-    id: "R9", type: "ox", topic: "구조-사상",
-    q: "구조-사상 이론에서는 두 대상이 공유하는 물리적·표면적 속성(색깔, 크기 등)을 관계 구조보다 먼저 사상한다.",
-    ans: "X",
-    exp: "X! 표면적 속성이 아니라 대상들 사이의 ‘관계 구조(relational structure)’를 사상합니다."
-  },
-  {
-    id: "R10", type: "ox", topic: "초점/중심화",
-    q: "중심화 이론에서 한 문장의 전향적 중심(Cf) 중 가장 순위가 높은 개체를 선호 중심(Cp)이라고 한다.",
-    ans: "O",
-    exp: "O! Cf 목록에서 최상위 개체가 바로 다음 발화의 유력 화제가 되는 선호 중심(Cp, Preferred center)입니다."
-  },
-  {
-    id: "R11", type: "short", topic: "사건인덱싱",
-    q: "사건인덱싱 모델의 5가지 차원을 [시·공·주·인·의]에 맞춰 모두 쓰시오.",
-    ansText: "시간, 공간, 주인공(개체), 인과성, 의도성(목표)",
-    keywords: ["시간","공간","주인공","인과","의도"],
-    exp: "시간(Time), 공간(Space), 주인공/개체(Protagonist), 인과성(Causality), 의도성/목표(Intentionality) 5가지!"
-  },
-  {
-    id: "R12", type: "short", topic: "초점/중심화",
-    q: "중심화 이론은 텍스트 전체의 거시적 주제보다 인접한 발화(Uₙ₋₁과 Uₙ) 사이의 (     ) 응집성을 설명하는 이론이다.",
-    ansText: "국소적 (또는 지역적 / Local)",
-    keywords: ["국소","지역","local"],
-    exp: "정답: 국소적(지역적, local) 응집성! 거시적(global) 응집성과 대비되는 개념입니다."
-  }
-];
-
-const ALL_QS = [
-  {
-    id: "A1", type: "mc", topic: "CI 모델",
-    q: "Kintsch의 구성-통합(CI) 모델에서 텍스트 표상의 3수준을 ‘언어적 표면 형태 → 의미적 명제 구조 → 배경지식 통합 표상’ 순서대로 바르게 짝지은 것은?",
-    opts: ["상황모형 – 텍스트기반 – 표면구조", "표면구조 – 텍스트기반 – 상황모형", "텍스트기반 – 표면구조 – 상황모형", "표면구조 – 상황모형 – 텍스트기반"],
-    ans: 1,
-    exp: "표면구조(Surface structure) → 텍스트기반(Textbase, 명제망) → 상황모형(Situation model, 배경지식·추론 통합) 순서입니다."
-  },
-  {
-    id: "A2", type: "mc", topic: "CI 모델",
-    q: "CI 모델의 ‘구성(Construction) 단계’에 대한 설명으로 가장 옳은 것은?",
-    opts: ["하향식 맥락 제약이 처음부터 강하게 작동해 적절한 의미 하나만 선택한다.", "독자의 장기기억 지식은 전혀 활성화되지 않는다.", "약한 규칙에 따라 상향식으로 작동하며, 맥락과 무관한 의미나 일관되지 않은 명제도 일시적으로 함께 활성화된다.", "확산 활성화를 통해 불필요한 명제를 억제하여 최종 표상으로 수렴한다."],
-    ans: 2,
-    exp: "구성 단계는 ‘상향식(bottom-up)·맥락 무관·무차별 활성화’ 단계입니다. ④는 통합 단계 설명!"
-  },
-  {
-    id: "A3", type: "mc", topic: "CI 모델",
-    q: "CI 모델의 ‘통합(Integration) 단계’에서 맥락에 맞지 않는 다의어의 부적절한 의미(‘배가 고프다’에서의 선박/과일)가 걸러지는 핵심 기제는?",
-    opts: ["작업기억 용량 확장을 통한 순차 재인출", "연결망 내 확산 활성화와 억제(inhibition)를 통한 제약 충족", "표면구조의 음운적 반복을 통한 재부호화", "거시규칙 중 일반화 규칙의 자동 적용"],
-    ans: 1,
-    exp: "통합 단계는 연결주의적 확산 활성화(+)와 억제(-)를 통해 맥락에 맞는 의미만 남기고 부적절한 의미를 억제해 수렴시킵니다."
-  },
-  {
-    id: "A4", type: "mc", topic: "CI 모델",
-    q: "CI 모델에서 ‘상황모형(Situation Model)’을 가장 잘 설명한 것은?",
-    opts: ["문장의 정확한 어순과 통사 구조를 그대로 저장한 단기 표상", "텍스트에 명시된 단어와 명제들만으로 구성된 폐쇄적 의미망", "텍스트기반의 명제와 독자의 기존 배경지식·경험·추론이 통합되어 형성되는 텍스트 세계의 심적 표상", "텍스트를 읽을 때 시선이 머무르는 물리적 좌표를 기록한 표상"],
-    ans: 2,
-    exp: "상황모형은 텍스트기반에 독자의 배경지식과 추론이 통합된 가장 깊고 오래 남는 정신적 표상입니다."
-  },
-  {
-    id: "A5", type: "mc", topic: "안구운동",
-    q: "안구운동추적기법에서 독자가 정보를 실제로 추출·처리하는 시점과, 시선이 빠르게 이동하며 정보 추출이 거의 억제되는 운동을 바르게 짝지은 것은?",
-    opts: ["도약(Saccade) – 고정(Fixation)", "고정(Fixation) – 도약(Saccade)", "회귀(Regression) – 고정(Fixation)", "도약(Saccade) – 회귀(Regression)"],
-    ans: 1,
-    exp: "정보 추출은 고정(Fixation, 약 200~250ms) 중에 일어나고, 도약(Saccade) 중에는 시각 정보 추출이 억제됩니다."
-  },
-  {
-    id: "A6", type: "mc", topic: "안구운동",
-    q: "안구운동추적기법의 지표 중 주로 문장·담화 수준의 의미 통합이나 통사적 재분석 같은 ‘후기 처리(late processing)’의 어려움을 잘 반영하는 것은?",
-    opts: ["최초고정시간(First fixation duration)", "건너뛰기 비율(Skipping rate)", "회귀(Regression) 빈도 및 총읽기시간(Total reading time)", "어휘 빈도 지수"],
-    ans: 2,
-    exp: "최초고정시간·주시시간은 초기 어휘 접근 지표, 회귀 빈도·회귀경로시간·총읽기시간은 후기 의미 통합/재분석 지표입니다."
-  },
-  {
-    id: "A7", type: "mc", topic: "구조-사상",
-    q: "Gentner의 구조-사상 이론에서 유추(‘원자는 태양계와 같다’)를 이해할 때 가장 우선적으로 사상하는 대상은?",
-    opts: ["두 대상의 색깔·크기·온도 같은 표면적 속성", "두 대상의 발음이나 어휘 형태적 유사성", "개별 속성보다 상위 차수 관계로 연결된 체계적인 관계 구조", "문장 내에서 가장 먼저 등장하는 주어 명사구"],
-    ans: 2,
-    exp: "속성(attribute)보다 관계(relation), 특히 상위 차수로 묶인 체계적 관계 구조를 사상합니다."
-  },
-  {
-    id: "A8", type: "mc", topic: "구조-사상",
-    q: "Gentner의 구조-사상 이론에서 말하는 ‘체계성 원리(Systematicity Principle)’의 핵심 내용은?",
-    opts: ["고립된 단편적 관계보다 인과·의존 등 상위 관계로 묶인 연결된 관계 체계를 우선 사상한다.", "텍스트의 모든 단어는 출현 순서대로 1:1 사상되어야 한다.", "표면 속성이 3개 이상 일치해야만 관계 사상이 시작된다.", "새로운 정보는 항상 기존 스키마를 폐기한다."],
-    ans: 0,
-    exp: "체계성 원리는 개별 관계보다 상위 차수 관계로 상호 연결된 체계를 선호·우선 사상하는 원리입니다."
-  },
-  {
-    id: "A9", type: "mc", topic: "초점/중심화",
-    q: "중심화 이론에서 이전 발화(Uₙ₋₁)와 현재 발화(Uₙ)를 이어주며, 이전 발화의 Cf 중 현재 발화에 실현된 가장 높은 순위의 개체는?",
-    opts: ["선호 중심 (Cp)", "후향적 중심 (Cb)", "전향적 중심 (Cf)", "거시 중심 (Cm)"],
-    ans: 1,
-    exp: "후향적 중심(Cb, Backward-looking center)이 앞 문장과 현재 문장을 잇는 연결고리입니다."
-  },
-  {
-    id: "A10", type: "mc", topic: "초점/중심화",
-    q: "중심화 이론에서 담화의 국소적 응집성이 가장 높아 독자의 처리 부담(읽기 시간)이 가장 적게 드는 전환 유형은?",
-    opts: ["거친 전환 (Rough-shift)", "부드러운 전환 (Smooth-shift)", "보유 (Retain)", "계속/유지 (Continue)"],
-    ans: 3,
-    exp: "Continue > Retain > Smooth-shift > Rough-shift 순으로 자연스럽고 처리 부담이 적습니다."
-  },
-  {
-    id: "A11", type: "mc", topic: "사건인덱싱",
-    q: "Zwaan 등의 사건인덱싱 모델에서 독자가 상황모형을 모니터링하는 5가지 차원에 속하지 않는 것은?",
-    opts: ["시간 (Time)", "공간 (Space)", "인과성 (Causation)", "음운성 (Phonology)"],
-    ans: 3,
-    exp: "5가지 차원은 [시·공·주·인·의] — 시간, 공간, 주인공(개체), 인과성, 의도성(목표)입니다."
-  },
-  {
-    id: "A12", type: "mc", topic: "사건인덱싱",
-    q: "사건인덱싱 모델의 예측에 따라 독자의 읽기 시간(처리 비용)이 가장 크게 증가하는 상황은?",
-    opts: ["동일한 주인공이 같은 장소에서 연속 행동을 이어갈 때", "이전 사건의 원인이 다음 사건의 결과로 자연스럽게 이어질 때", "시간(‘며칠 뒤’), 공간(‘다른 도시로’), 주인공이 동시에 바뀌어 여러 차원에서 불연속이 발생할 때", "주인공의 목표가 동일한 시간대 안에서 유지될 때"],
-    ans: 2,
-    exp: "처리 부하 가설: 불연속(변화)이 발생하는 차원이 많을수록 상황모형 갱신 비용이 커져 읽기 시간이 길어집니다."
-  },
-  {
-    id: "A13", type: "ox", topic: "CI 모델",
-    q: "CI 모델에서 ‘표면구조(surface structure)’에 대한 기억은 ‘상황모형(situation model)’에 대한 기억보다 훨씬 오랫동안 안정적으로 유지된다.",
-    ans: "X",
-    exp: "X! 정반대입니다. 표면구조(정확한 어순/표현)는 가장 빨리 사라지고, 상황모형이 가장 오래 유지됩니다."
-  },
-  {
-    id: "A14", type: "ox", topic: "안구운동",
-    q: "안구운동추적기법에서 독자는 텍스트의 모든 단어를 빠짐없이 한 번 이상 고정하며, 예측 가능성이 매우 높은 짧은 기능어도 거의 건너뛰지 않는다.",
-    ans: "X",
-    exp: "X! 맥락상 예측성이 높거나 짧은 고빈도 기능어는 자주 건너뛰기(skipping)가 발생합니다."
-  },
-  {
-    id: "A15", type: "ox", topic: "초점/중심화",
-    q: "중심화 이론에서 한 발화 안의 전향적 중심(Cf) 목록은 문법적 역할(주어 > 목적어 > 기타)에 따라 서열화되며, 가장 높은 순위의 개체가 선호 중심(Cp)이 된다.",
-    ans: "O",
-    exp: "O! 정확합니다. Cf 목록의 1등 개체가 선호 중심(Cp)입니다."
-  },
-  {
-    id: "A16", type: "ox", topic: "사건인덱싱",
-    q: "사건인덱싱 모델에 따르면 두 사건이 공유하는 색인 차원(시간·공간·인과·의도·주인공)이 많을수록 장기기억 속에서 두 사건의 연결 강도가 강해진다.",
-    ans: "O",
-    exp: "O! 사건인덱싱 모델의 ‘기억 조직 가설(Memory-Organization Hypothesis)’ 내용입니다."
-  },
-  {
-    id: "A17", type: "short", topic: "CI 모델",
-    q: "CI 모델의 두 단계: 상향식으로 맥락 무관하게 명제를 활성화하는 단계는 ( ① ) 단계, 확산 활성화와 억제로 수렴시키는 단계는 ( ② ) 단계이다.",
-    ansText: "① 구성(Construction) / ② 통합(Integration)",
-    keywords: ["구성","통합"],
-    exp: "구성(Construction) 단계 → 통합(Integration) 단계!"
-  },
-  {
-    id: "A18", type: "short", topic: "안구운동",
-    q: "안구운동추적기법에서 독자가 이해에 어려움을 겪거나 중의성을 만났을 때, 이미 읽었던 이전 지점으로 시선을 되돌리는 안구 운동은?",
-    ansText: "회귀 (Regression)",
-    keywords: ["회귀","regression"],
-    exp: "정답: 회귀(Regression)!"
-  },
-  {
-    id: "A19", type: "short", topic: "사건인덱싱",
-    q: "사건인덱싱 모델에서 독자가 상황모형을 갱신하기 위해 추적하는 5가지 차원을 모두 쓰시오.",
-    ansText: "시간, 공간, 주인공(개체), 인과성, 의도성(목표)",
-    keywords: ["시간","공간","주인공","인과","의도"],
-    exp: "치트키 [시·공·주·인·의]: 시간, 공간, 주인공(개체), 인과성, 의도성(목표)."
-  },
-  {
-    id: "A20", type: "short", topic: "초점/중심화",
-    q: "중심화 이론은 텍스트 전체의 거시적 주제보다 인접한 발화(Uₙ₋₁과 Uₙ) 사이의 (     ) 응집성을 설명하는 이론이다.",
-    ansText: "국소적 (또는 지역적 / Local)",
-    keywords: ["국소","지역","local"],
-    exp: "정답: 국소적(지역적, local) 응집성!"
-  }
-];
-
-const quizState = {
-  recent: { items: RECENT_QS, answers: {}, retryIds: null },
-  all: { items: ALL_QS, answers: {}, retryIds: null }
-};
+const SETS = {"set1": {"title": "모의 1세트 (13·14강 핵심)", "items": [{"id": "S1_1", "type": "mc", "topic": "13강·스키마", "q": "Bartlett의 「War of the Ghosts (유령의 전쟁)」 회상 실험에서, ‘바다표범 사냥’을 ‘고기잡이’로, ‘카누’를 ‘배’로 바꾸는 것처럼 세부 사항이 자신의 문화적 기대지평에 맞게 변화하는 현상은?", "opts": ["단순화 (Leveling)", "동화 (Assimilation)", "첨예화 (Sharpening)", "정교화 (Elaboration)"], "ans": 1, "exp": "동화(Assimilation): 세부적 사항들이 자신의 문화적 기대지평에 맞는 방향으로 변화되는 현상입니다."}, {"id": "S1_2", "type": "mc", "topic": "13강·스키마", "q": "Bartlett의 「유령의 전쟁」 실험에서 ‘무엇인가 검은 것이 그의 입에서 나왔다’를 ‘그가 입에 거품을 물었다’ 또는 ‘토했다’로 바꾸어 세부사항·감정을 덧붙이는 변형 양상은?", "opts": ["동화 (Assimilation)", "단순화 (Leveling)", "첨예화 (Sharpening)", "억제 (Inhibition)"], "ans": 2, "exp": "첨예화(Sharpening): 이야기가 자신들의 문화에 더 적합하도록 순서를 바꾸거나 세부사항·감정 등을 추가하는 현상입니다."}, {"id": "S1_3", "type": "mc", "topic": "13강·구조사상", "q": "프랑스–스페인 국경에 비행기가 추락한 이야기에서 참가자들이 ‘생존자(survivors)를 어디에 묻을지’라는 질문에 “고국에 묻어야 한다”고 답하는 현상이 보여주는 핵심 원리는?", "opts": ["상황 모델은 개별 단어에 연결된 어휘 의미 정보를 무시하게 해 주는 힘을 가진다.", "독자는 항상 개별 단어의 사전적 어휘 의미를 상황 모델보다 우선한다.", "유표적 통사 구조일수록 착각이 더 쉽게 일어난다.", "작업기억의 용량이 부족해 ‘생존자’ 단어를 읽지 못한다."], "ans": 0, "exp": "비행기 추락 스키마가 활성화되면, ‘생존자’의 어휘 의미가 사망과 반대임에도 활성화된 배경지식의 ‘사망자/피해자’ 슬롯에 연결해 버립니다."}, {"id": "S1_4", "type": "mc", "topic": "13강·모세의착각", "q": "‘모세의 착각(Moses Illusion)’에 대한 설명으로 가장 옳은 것은?", "opts": ["잘못 삽입된 단어가 의도한 단어와 의미적 공통점이 적을수록 착각이 커진다.", "‘아담은 방주에 몇 마리를 태웠나?’가 ‘모세는 방주에 몇 마리를 태웠나?’보다 착각이 훨씬 잘 일어난다.", "언어적 단서(예: it-분열문)로 삽입 항목에 주의를 집중시키면 착각이 줄어든다.", "배경지식이 전혀 없는 사람일수록 모세의 착각을 더 강하게 경험한다."], "ans": 2, "exp": "의미적 공통점이 클수록(모세 vs 노아) 착각이 커지고, it-분열문(‘It was Moses who...’)처럼 언어적 단서로 주의를 집중시키면 착각이 줄어듭니다."}, {"id": "S1_5", "type": "mc", "topic": "13강·초점이론", "q": "구조-사상 및 초점이론에서 이야기의 등장인물이 상황 모델 내에서 표현되는 ‘정신적 자리 표시자’를 가리키는 용어는?", "opts": ["명제 (Proposition)", "토큰 (Token)", "스키마 (Schema)", "교량 (Bridge)"], "ans": 1, "exp": "등장인물은 모델의 토큰(모델 내에서의 정신적 자리 표시자)으로 표현되며, 토큰에 초점이 맞춰지면 새 정보를 연결하기 쉬워집니다."}, {"id": "S1_6", "type": "mc", "topic": "14강·EIM기본", "q": "사건인덱싱 모델(Event-Indexing Model)에서 각 사건 노드가 코드화되는 5가지 핵심 기능에 해당하지 않는 것은?", "opts": ["시간 프레임 (time)", "공간적 위치 (space)", "주인공 (protagonists)", "어휘 빈도 (word frequency)"], "ans": 3, "exp": "5가지 핵심 기능: 시간(time), 주인공(protagonists), 인과(causation), 공간(space), 동기/목표(motivation)."}, {"id": "S1_7", "type": "mc", "topic": "14강·EIM기본", "q": "사건인덱싱 모델에서 5가지 핵심 기능 중 하나 이상에서 불연속성(discontinuity)이 발생할 때 일어나는 인지적 현상은?", "opts": ["현재 사건 노드가 비활성화되고 새로운 노드가 활성화되며 추가적인 처리 비용이 발생한다.", "이전 사건 노드와 새 사건 노드가 자동으로 하나로 합쳐져 읽기 시간이 단축된다.", "상황 모델 갱신이 중단되고 표면구조 기억으로 전환된다.", "모든 기존 기억 노드가 장기기억에서 즉시 삭제된다."], "ans": 0, "exp": "불연속성이 발생하면 현재 사건 노드가 비활성화되고 새 노드가 활성화되면서 추가적인 처리 비용이 발생합니다."}, {"id": "S1_8", "type": "mc", "topic": "14강·시간차원", "q": "Zwaan(1996)의 모리스 미술관 개장 이야기 실험에서 탐사어(Probe) ‘beaming(환하게 웃고 있었다)’의 접근성이 떨어지고 추가 처리 비용이 커지는 조건은?", "opts": ["‘A moment later(그 순간 후)’가 제시되었을 때", "‘An hour later(한 시간 후)’ 또는 ‘A day later(하루 후)’가 제시되었을 때", "등장인물 모리스의 이름이 반복되었을 때", "미술관 개장 시간이 7시로 명시되었을 때"], "ans": 1, "exp": "시간 프레임의 불연속성(한 시간 후 / 하루 후)이 커질수록 이전 사건 노드가 비활성화되어 탐사어 ‘beaming’ 접근성이 떨어집니다."}, {"id": "S1_9", "type": "mc", "topic": "14강·시간차원", "q": "Claus & Kelter(2006)의 ‘하이케와 프랑크의 남프랑스 휴가’ 실험에서 두 사람이 다툰 기간(‘5분 동안’ vs ‘3시간 동안’)을 조작해 검증하려 한 것은?", "opts": ["텍스트 표면의 문장 수가 아니라 이야기 세계 내 실제 경과 시간이 이전 사건(금연 약속)의 접근성에 영향을 미치는가", "독일어 문법성이 이야기 기억에 미치는 영향", "부정관사 this가 조응어 해소에 미치는 영향", "다툼의 주제(어머니 문제)가 감정 모델링에 미치는 영향"], "ans": 0, "exp": "순차 버전(E1-E2-E3-E4)과 회상 버전(E2-E3-E1-E4)에서 5분 vs 3시간을 비교해, 이야기 속 실제 시간 경과가 상황모델 접근성에 영향을 미침을 검증했습니다."}, {"id": "S1_10", "type": "ox", "topic": "13강·스키마", "q": "레스토랑 스키마에서 ‘Susan dropped her fork’처럼 맥락에 포크가 미리 명시되지 않았더라도 스키마 지식 덕분에 문장 통합에 큰 어려움을 겪지 않는다.", "ans": "O", "exp": "O! 레스토랑 지식 스키마가 자동 활성화되어 명시되지 않은 도구(포크)나 계산서 과정을 자연스럽게 통합합니다."}, {"id": "S1_11", "type": "ox", "topic": "13강·초점이론", "q": "‘It was the mayor who refused...’ 같은 it-분열문은 표준에서 벗어나 빈도가 낮은 유표적 구조이므로, 일반 평서문보다 ‘시장(mayor)’ 개념에 접근하기 더 어렵다.", "ans": "X", "exp": "X! 유표적 구조(명시적 초점 단서)이기 때문에 일반 평서문 이후보다 ‘시장’ 개념에 훨씬 더 쉽게 접근할 수 있으며 회상·재인도 높아집니다."}, {"id": "S1_12", "type": "ox", "topic": "14강·EIM기본", "q": "사건인덱싱 모델에서 이야기의 표상은 기억 노드(사건 노드)의 집합과 노드 간 연결로 구성되며, 노드 간 연결은 같은 인덱스 값을 공유할 때 만들어진다.", "ans": "O", "exp": "O! 슬라이드 p.5 핵심 도식: 이야기의 표상 = 노드 + 연결 (같은 장소, 같은 인물 등 같은 인덱스 값 공유 시 연결 생성)."}, {"id": "S1_13", "type": "short", "topic": "13강·스키마", "q": "Bartlett의 「유령의 전쟁」 회상 실험에서 나타나는 3가지 변형 양상은 동화(Assimilation), ( ① ), ( ② )이다.", "ansText": "단순화(Leveling), 첨예화(Sharpening)", "keywords": ["단순화", "첨예화"], "exp": "동화(Assimilation) · 단순화(Leveling) · 첨예화(Sharpening) 3가지!"}, {"id": "S1_14", "type": "short", "topic": "13강·초점이론", "q": "슬라이드에서 제시한 초점(Focus)을 높이는 언어적 방법 3가지는 ‘it-분열문’, ‘소리의 크기(구어 강세)’, 그리고 부정관사 (     )이다.", "ansText": "this", "keywords": ["this"], "exp": "부정관사 this! (‘this ashtray’로 소개하면 ‘an ashtray’보다 반응이 빠르고 뒤에 새 개체가 나와도 활성화가 높게 유지됨)"}, {"id": "S1_15", "type": "short", "topic": "14강·EIM기본", "q": "사건인덱싱 모델에서 각 사건 노드에 코드화되는 5가지 핵심 기능을 모두 쓰시오.", "ansText": "시간, 공간, 주인공, 인과, 동기(목표)", "keywords": ["시간", "공간", "주인공", "인과", "동기"], "exp": "슬라이드 용어 기준: 시간(time), 공간(space), 주인공(protagonists), 인과(causation), 동기/목표(motivation)!"}]}, "set2": {"title": "모의 2세트 (실험 사례·5차원 심화)", "items": [{"id": "S2_1", "type": "mc", "topic": "13강·스키마", "q": "레스토랑 이야기에서 포크를 주우려고 몸을 숙였다가 ‘옆 테이블 아래서 똑딱거리는 폭탄을 보았다’는 문장이 등장할 때 독자의 반응으로 옳은 것은?", "opts": ["레스토랑 스키마에 자동 동화되어 폭탄을 무시하고 빠르게 넘어간다.", "읽는 속도를 늦추고 더 많은 주의를 기울이며 특이한 사건이 강조된다.", "상황 모델이 즉시 폐기되고 어휘 접근이 중단된다.", "모세의 착각처럼 폭탄을 포크로 오인한다."], "ans": 1, "exp": "스키마에서 벗어난 특이한 사건이 나오면 독자는 읽는 속도를 늦추고 더 많은 주의를 기울이게 되며, 흥미롭거나 특이한 일이 강조됩니다."}, {"id": "S2_2", "type": "mc", "topic": "13강·초점이론", "q": "‘Susan saw an/this ashtray and then she found an end table’ 문장에서 구어 강세나 부정관사 ‘this’가 ashtray에 표시되었을 때 나타나는 결과는?", "opts": ["end table이 제시되자마자 ashtray의 활성화가 즉시 0으로 떨어진다.", "end table이 제시된 후에도 ashtray의 활성화 수준이 높게 유지되어 탐색어 반응 시간이 빠르게 유지된다.", "end table에 대한 반응 시간이 ashtray보다 항상 빨라진다.", "문장이 비문법적으로 인식되어 읽기를 멈춘다."], "ans": 1, "exp": "일반적으로는 새 개체(end table) 소개 후 ashtray 접근성이 떨어지지만, 구어 강세나 부정관사 this로 초점을 높이면 end table 이후에도 ashtray의 활성화가 높게 유지됩니다."}, {"id": "S2_3", "type": "mc", "topic": "13강·스키마", "q": "슬라이드에서 제시한 ‘세계지식이 담화에 영향을 미치는 3가지 방식’에 해당하지 않는 것은?", "opts": ["이야기 구성의 전형적 방식에 대한 기대(스키마)가 처리와 기억에 영향을 미침", "텍스트 표상이 응집적으로 유지되도록 추론에 필요한 정보를 제공함", "상황 모델의 형식과 내용에 영향을 미침", "단어의 물리적 음소 길이와 음절 수를 결정함"], "ans": 3, "exp": "세계지식의 3가지 역할(p.2): ① 스키마(기대), ② 응집성 유지를 위한 추론 정보 제공, ③ 상황 모델의 형식과 내용에 영향."}, {"id": "S2_4", "type": "mc", "topic": "14강·공유인덱스", "q": "Zwaan, Langston et al.(1995)의 ‘황제와 세 딸·용·영웅’ 이야기 동사 범주화 실험 결과로 옳은 것은?", "opts": ["이야기를 읽은 피험자들은 ‘걷기(walking)–울기(crying)’보다 ‘끌기(dragging)–울기(crying)’를 같은 상자에 넣을 가능성이 훨씬 컸다.", "이야기를 읽지 않은 피험자들도 ‘끌기–울기’를 ‘걷기–울기’보다 압도적으로 많이 묶었다.", "이야기를 읽은 피험자들은 시간 차원 외의 공간·원인·목표 관련 동사는 전혀 묶지 않았다.", "이야기에서 가장 먼저 나온 두 동사만 항상 같은 상자에 들어갔다."], "ans": 0, "exp": "이야기를 읽은 집단만 사건 인덱스를 공유하는 ‘끌기(dragging)–울기(crying)’ 등을 함께 그룹화했습니다. (안 읽은 집단은 차이 없음!)"}, {"id": "S2_5", "type": "mc", "topic": "14강·공간차원", "q": "‘윌버의 연구센터(리셉션 → 도서관 → 실험실)’ 이동 실험이 보여주는 공간 모델링의 핵심 특징으로 옳은 것은?", "opts": ["독자는 공간 정보를 무시하고 등장인물의 이름만 기억한다.", "독자는 서사 사건이 발생하는 가상 공간의 내부 표상을 구축해 인물의 움직임을 추적하며, 이전 공간 관계와 불일치하는 텍스트 처리가 더 어렵다.", "인물이 떠난 방의 물건이 현재 있는 방의 물건보다 항상 더 빨리 인식된다.", "공간 지도는 이야기가 완전히 끝난 뒤에만 사후적으로 만들어진다."], "ans": 1, "exp": "독자는 가상 공간의 내부 표상을 구축하고 공간의 일관성을 가정하며, 이전에 추론된 공간 관계와 불일치하는 텍스트를 처리하기 더 어려워합니다."}, {"id": "S2_6", "type": "mc", "topic": "14강·시간차원", "q": "사건인덱싱 모델에서 ‘시간(Time)’ 처리의 기본 전략과 접속사(before/after) 효과에 대한 설명으로 옳은 것은?", "opts": ["기본 전략은 문장 뒤쪽 사건이 먼저 일어났다고 가정하는 것이다.", "‘Megan and Kristen ate lunch and walked to the park’에서는 먹는 사건이 걷는 사건보다 먼저 발생했다고 가정한다.", "before/after 접속사로 발생 순서와 다르게 서술하면 처리 시간이 줄어든다.", "시간 태그(at noon 등)는 상황 모델 구축과 무관하다."], "ans": 1, "exp": "기본 전략은 ‘이야기에서 설명된 순서대로 발생’했다고 가정하는 것이며, before/after나 명시적 시간 태그로 순서를 달리하면 추가 처리 시간이 필요합니다."}, {"id": "S2_7", "type": "mc", "topic": "14강·주인공차원", "q": "Bower & Morrow(1990)의 주인공(Protagonists) 차원 연구 결과로 가장 옳은 것은?", "opts": ["이해자들은 이야기 속 인물의 시각적 관점을 채택하며, 주인공이 생각하거나 위치한 방의 물건들이 다른 물건보다 더 높은 활성화와 접근성을 보인다.", "이해자는 항상 전지적 3인칭 시점만 유지하므로 주인공의 위치는 활성화에 영향을 주지 않는다.", "주인공의 감정이나 성격은 상황 모델에 전혀 반영되지 않는다.", "주인공이 바뀔 때마다 모든 이전 공간 표상이 초기화된다."], "ans": 0, "exp": "이해자들은 주인공의 시각적 관점을 채택해 가상 세계를 보며, 주인공이 생각/위치한 방의 물건이 더 높은 활성화와 접근 가능성을 보입니다."}, {"id": "S2_8", "type": "mc", "topic": "14강·주인공차원", "q": "슬라이드에서 ‘Terri의 테니스 대회(우승 vs 예선탈락 → 화가 났다)’와 ‘Carrol의 스파게티(급한 성격 vs 평화적 성격 → dump)’ 예시가 각각 보여주는 주인공 모델링의 측면은?", "opts": ["시간 순서 모델링 – 공간 이동 모델링", "감정 상태 모델링 – 성격적 측면 모델링", "인과 사슬 모델링 – 어휘 빈도 모델링", "목표 실패 모델링 – 스키마 단순화"], "ans": 1, "exp": "Terri 예시 = 등장인물의 감정 상태 모델링, Carrol 예시 = 등장인물의 성격적 측면 모델링!"}, {"id": "S2_9", "type": "mc", "topic": "14강·동기차원", "q": "‘지미(Jimmy)의 새 자전거·농구공’ 이야기(Think aloud 과제)에서 상위 목표(자전거 사기)가 더 많이 언급된 조건과 그 이유는?", "opts": ["목표 성공 조건(엄마가 자전거 사줌) — 성공의 기쁨이 강해서", "목표 실패 조건(엄마가 자전거 거절) — 달성되지 않은 상위 목표가 상황 모델에 계속 축적·활성화되어 있어서", "두 조건 모두 동일 — 목표는 다음 문장에서 즉시 잊혀서", "농구공을 산 직후 — 가장 최근 물건이라서"], "ans": 1, "exp": "Think aloud 결과: 엄마가 거절한 ‘목표 실패 조건’에서 상위 목표(자전거)를 더 많이 언급합니다. 미달성 목표가 계속 활성 유지되기 때문입니다!"}, {"id": "S2_10", "type": "ox", "topic": "13강·스키마", "q": "Bartlett의 「유령의 전쟁」 실험에서 ‘통나무 뒤에 숨기’나 ‘인디언 부상과 전쟁 종료의 연결’이 회상에서 빠져 이야기가 짧아지는 현상은 단순화(Leveling)에 해당한다.", "ans": "O", "exp": "O! 단순화(Leveling)는 이야기가 짧아지고 중요하지 않다고 생각되는 정보가 삭제되는 현상입니다."}, {"id": "S2_11", "type": "ox", "topic": "13강·초점이론", "q": "‘Susan needed to buy an ASHTRAY’처럼 큰 소리(강세)로 들었을 때보다 작은 소리(ashtray)로 들었을 때 탐색 단어 ashtray에 더 빨리 반응한다.", "ans": "X", "exp": "X! 정반대입니다. 큰 소리(구어 강세)로 들은 후 탐색 단어 ashtray에 더 빨리 반응합니다."}, {"id": "S2_12", "type": "ox", "topic": "14강·시간차원", "q": "‘Before Megan ate lunch, Kristen walked to the park’처럼 접속사를 이용해 실제 발생 순서와 다른 순서로 사건을 설명하면 텍스트 처리에 추가 시간이 필요하다.", "ans": "O", "exp": "O! 설명 순서=발생 순서라는 기본 전략에서 벗어나므로 추가 처리 시간이 필요합니다."}, {"id": "S2_13", "type": "short", "topic": "13강·모세의착각", "q": "‘모세는 방주에 종류별로 몇 마리의 동물을 태웠나요?’에서 노아 대신 모세가 쓰였는데도 오류를 알아채지 못하는 현상을 무엇이라 하는가?", "ansText": "모세의 착각 (Moses Illusion)", "keywords": ["모세", "moses"], "exp": "모세의 착각(Moses Illusion)!"}, {"id": "S2_14", "type": "short", "topic": "14강·주인공차원", "q": "Carrol이 무례한 손님 머리에 스파게티 접시를 들어 올린 이야기에서 성격적 측면 모델링을 검증하기 위해 제시된 영어 목표 단어는?", "ansText": "dump", "keywords": ["dump"], "exp": "목표 단어: dump! (급한 성격 맥락에서 더 강하게 기대·촉진됨)"}, {"id": "S2_15", "type": "short", "topic": "14강·동기차원", "q": "지미(Jimmy)의 자전거 이야기에서 목표 실패 조건 참가자들이 상위 목표를 더 많이 언급함을 확인한 실험 기법은? (영어 2단어)", "ansText": "Think aloud", "keywords": ["thinkaloud", "think"], "exp": "Think aloud (소리 내어 생각하기) 과제!"}]}, "set3": {"title": "모의 3세트 (14강 인과성·기억·고난도)", "items": [{"id": "S3_1", "type": "mc", "topic": "14강·인과성", "q": "‘언덕 위 도시 → 언덕은 계곡보다 높다 → 박물관 → 고대 무기 → 안전 위협 → Linus의 안전 담요는 세탁 필요’ 예시가 비판·대비하려는 지점은?", "opts": ["구성-통합 모델의 논항 중복처럼 높은 응결성(cohesion)을 가진 텍스트가 항상 높은 응집성(coherence)을 가지지는 않는다.", "논항 중복이 많을수록 인과적 응집성도 자동으로 최대가 된다.", "공간 차원은 인과성 차원보다 항상 기억에 잘 남는다.", "등장인물 이름(Linus)이 마지막에 나오면 중심 인과 사슬이 완성된다."], "ans": 0, "exp": "슬라이드 p.41 핵심: 논항이 꼬리를 물고 겹쳐 표면적 응결성은 높지만, 서사를 묶어주는 인과적 응집성은 전혀 없는 반례입니다!"}, {"id": "S3_2", "type": "mc", "topic": "14강·인과성", "q": "독자들이 서사의 인과 구조를 발견할 때 논항 중복을 찾기보다 적용하는 2가지 분석 기준으로 옳은 것은?", "opts": ["① 문장의 길이인가? ② 어휘 빈도가 높은가?", "① 나중 사건의 원인인가? ② 이전 사건의 결과인가?", "① 표면 속성이 같은가? ② 구어 강세가 있는가?", "① 시간 태그가 있는가? ② 부정관사 this가 쓰였는가?"], "ans": 1, "exp": "슬라이드 p.42: 1) 이 진술이 나중 사건의 원인인가? 2) 이 진술이 이전 사건의 결과인가?"}, {"id": "S3_3", "type": "mc", "topic": "14강·인과성", "q": "‘만약 A가 발생하지 않았다면 B가 발생하지 않았을 것이고(필요), A가 B를 발생시키기에 충분하다면(충분), A는 B의 원인이다’라는 인과관계 파악 원리의 명칭은?", "opts": ["체계성 원리 (Systematicity principle)", "상황 필수성 휴리스틱 (Necessity in the circumstances)", "확산 활성화 원리 (Spreading activation)", "최소 노력의 원리 (Principle of least effort)"], "ans": 1, "exp": "상황 필수성(necessity in the circumstances) 휴리스틱! (티미 형의 폭행 → 다음 날 멍 예시)"}, {"id": "S3_4", "type": "mc", "topic": "14강·인과성", "q": "신데렐라 이야기가 신데렐라의 결혼 이후 사악한 새엄마와 언니들에게 무슨 일이 일어나는지 굳이 언급하지 않아도 되는 이유를 설명하는 개념은?", "opts": ["모세의 착각", "중심 인과 사슬 (Central causal chain)", "단순화 (Leveling)", "it-분열문 초점"], "ans": 1, "exp": "중심 인과 사슬에서 벗어나 있고 사슬에 영향을 미치지 않는 사건은 중심 인과적 요소보다 기억에 덜 남고 중요도가 낮습니다."}, {"id": "S3_5", "type": "mc", "topic": "14강·인과기억", "q": "티미의 멍 3가지 응집성 조건(① 형이 때림[고] / ② 자전거 탐[중] / ③ 이웃집 놀러감[저] → 다음 날 멍)에서 ‘기억 수행도’가 가장 높게 나타난 조건은?", "opts": ["① 높은 응집성 조건 (① > ② > ③)", "② 중간 응집성 조건 (② > ① ≒ ③)", "③ 낮은 응집성 조건 (③ > ② > ①)", "세 조건 모두 기억 수행도가 완전히 동일하다."], "ans": 1, "exp": "⭐초중요! 기억 수행도는 ②(중간 응집성) > ① ≒ ③! 자전거를 타다 넘어졌다는 ‘교량추론’을 하느라 처리 깊이(정신적 노력)가 깊어져 기억이 가장 강해집니다."}, {"id": "S3_6", "type": "mc", "topic": "14강·인과기억", "q": "티미의 멍 실험에서 ② 중간 응집성 조건(‘자전거를 탔다 → 다음 날 멍’)이 ① 높은 응집성 조건보다 회상 수행도가 더 높은 이유를 설명하는 핵심 개념은?", "opts": ["처리 깊이 (Depth of processing)", "음운적 유사성 (Phonological similarity)", "어휘적 중의성 (Lexical ambiguity)", "도약 억제 (Saccadic suppression)"], "ans": 0, "exp": "교량추론을 수행하며 자극을 처리하는 데 더 많은 정신적 노력을 쏟을수록 정신 표상과 기억이 강해지는 ‘처리 깊이(depth of processing)’의 함수입니다!"}, {"id": "S3_7", "type": "mc", "topic": "14강·인과기억", "q": "티미의 멍 실험에서 ③ 낮은 응집성 조건(‘이웃집에 놀러 갔다 → 다음 날 멍’)의 기억 수행도가 낮은 이유는?", "opts": ["교량추론이 너무 쉬워서 처리 깊이가 얕기 때문", "교량추론을 위한 명확한 경로가 없어 통합된 담화 표상을 구축하지 못하고 두 사건이 독립적으로 저장되기 때문", "문장이 너무 길어서 표면구조가 소실되기 때문", "‘이웃집’이라는 단어가 공간 인덱스를 파괴하기 때문"], "ans": 1, "exp": "낮은 응집성 조건에서는 두 사건 사이의 응집성을 발견하지 못해 통합 표상을 못 만들고 독립된 사건으로 저장됩니다."}, {"id": "S3_8", "type": "mc", "topic": "14강·정교화", "q": "티미의 멍 실험에서 참가자에게 두 주요 문장 사이에 ‘들어갈 수 있는 문장을 직접 쓰도록’ 지시한 ‘정교화(Elaboration) 조건’의 결과로 옳은 것은?", "opts": ["높은 응집성 조건만 기억이 좋아지고 낮은 응집성 조건은 여전히 기억하지 못한다.", "응집성(고·중·저)과 상관없이 모든 목표 문장을 동일하게 잘 기억하며, 24시간 후에도 즉시 테스트와 비슷하게 회상한다.", "직접 문장을 쓰는 데 에너지를 써서 오히려 기억 수행도가 떨어졌다.", "중간 응집성 조건의 기억 우위가 두 배로 커졌다."], "ans": 1, "exp": "슬라이드 p.48: 정교화 조건에서는 고·중·저 응집성과 무관하게 모두 잘 기억하고, 24시간 후에도 즉시 테스트와 비슷한 수준의 회상을 유지했습니다!"}, {"id": "S3_9", "type": "mc", "topic": "13강·종합", "q": "‘There was a guy called Moses who took two of each kind of animal on the Ark’처럼 표현했을 때 나타나는 효과와 그 이유로 옳은 것은?", "opts": ["모세에 주의를 집중시키는 언어적 단서가 작동하여 모세의 착각이 줄어든다.", "배경지식이 비활성화되어 노아를 전혀 떠올리지 못한다.", "문장이 길어져 모세의 착각이 오히려 증가한다.", "토큰이 생성되지 않아 상황 모델 구축에 실패한다."], "ans": 0, "exp": "슬라이드 p.15: ‘It was Moses who...’나 ‘There was a guy called Moses...’처럼 언어적 단서로 삽입 항목에 주의를 집중시키면 모세의 착각이 감소합니다."}, {"id": "S3_10", "type": "ox", "topic": "14강·인과성", "q": "인과 관계는 서사의 서로 다른 부분을 하나로 묶어 주는 접착제 역할을 하며, 논항 중복이 높으면 언제나 인과적 응집성도 높다.", "ans": "X", "exp": "X! 앞부분은 맞지만, 뒷부분이 틀렸습니다. Linus 안전 담요 예시처럼 높은 응결성(논항 중복)이 항상 높은 응집성을 뜻하지는 않습니다."}, {"id": "S3_11", "type": "ox", "topic": "14강·인과기억", "q": "티미의 멍 실험에서 ② 중간 응집성 조건(‘자전거를 탔다 → 다음 날 멍’)은 두 문장의 인과관계를 연결하기 위해 교량추론(bridging inference)이 필요하다.", "ans": "O", "exp": "O! ‘자전거를 타다 넘어져서 멍이 들었다’는 교량추론이 필요하며, 이 정신적 노력(처리 깊이) 덕분에 기억이 가장 강해집니다."}, {"id": "S3_12", "type": "ox", "topic": "13강·초점이론", "q": "구조-사상 및 초점이론에서 ‘초점(Focus)’은 상황 모델의 여러 부분에 할당된 활성화 정도를 조절하는 데 도움을 준다.", "ans": "O", "exp": "O! 슬라이드 p.16 핵심 정의 그대로입니다."}, {"id": "S3_13", "type": "short", "topic": "14강·인과성", "q": "‘A가 없었다면 B가 없었을 것이고(필요), A가 B를 일으키기에 충분하다면 A는 B의 원인이다’라는 휴리스틱 명칭은? (한국어 5글자)", "ansText": "상황 필수성", "keywords": ["상황필수성", "necessity"], "exp": "상황 필수성(necessity in the circumstances) 휴리스틱!"}, {"id": "S3_14", "type": "short", "topic": "14강·인과기억", "q": "‘자전거를 탔다 → 다음 날 멍이 들었다’처럼 두 문장의 인과관계를 연결하기 위해 필요한 추론을 (     )추론이라 하고, 이로 인해 기억이 강해지는 원리는 (     ) 깊이이다.", "ansText": "교량추론 / 처리 깊이", "keywords": ["교량", "처리"], "exp": "교량추론(bridging inference) / 처리 깊이(depth of processing)!"}, {"id": "S3_15", "type": "short", "topic": "13강·초점이론", "q": "‘It was the mayor who...’처럼 표준에서 벗어나고 빈도가 낮으며 명시적 초점 단서를 가진 문장 구조를 (     ) 구조라고 한다.", "ansText": "유표적 (marked)", "keywords": ["유표", "marked"], "exp": "유표적(marked) 구조! (it-분열문의 핵심 특징)"}]}, "set4": {"title": "모의 4세트 (전체 범위 실전 종합)", "items": [{"id": "S4_1", "type": "mc", "topic": "CI 모델", "q": "Kintsch의 구성-통합(CI) 모델에서 텍스트 표상의 세 수준을 ‘표면 언어 형태 → 명제망 → 배경지식과 통합된 심적 표상’ 순으로 바르게 나열한 것은?", "opts": ["표면구조 – 텍스트기반 – 상황모형", "텍스트기반 – 표면구조 – 상황모형", "상황모형 – 텍스트기반 – 표면구조", "표면구조 – 상황모형 – 텍스트기반"], "ans": 0, "exp": "표면구조 → 텍스트기반(명제망) → 상황모형 순서입니다."}, {"id": "S4_2", "type": "mc", "topic": "CI 모델", "q": "CI 모델의 ‘구성 단계’와 ‘통합 단계’의 차이를 가장 정확하게 설명한 것은?", "opts": ["구성 단계는 하향식 선택 억제, 통합 단계는 상향식 무차별 활성화이다.", "구성 단계는 상향식으로 맥락 무관하게 명제를 무차별 활성화하고, 통합 단계는 확산 활성화와 억제로 일관된 표상으로 수렴한다.", "두 단계 모두 배경지식을 전혀 사용하지 않는다.", "통합 단계는 표면 어순을 암기하는 단계이다."], "ans": 1, "exp": "구성 = 상향식·맥락 무관·무차별 활성화 / 통합 = 확산 활성화(+)와 억제(-)를 통한 제약 충족·수렴."}, {"id": "S4_3", "type": "mc", "topic": "안구운동", "q": "안구운동추적기법에서 독자가 실제로 시각 정보를 추출하는 시점(A), 시선이 빠르게 점프하며 정보 추출이 억제되는 운동(B), 이해가 막혀 이전 텍스트로 시선이 되돌아가는 운동(C)을 바르게 짝지은 것은?", "opts": ["고정 – 도약 – 회귀", "도약 – 고정 – 회귀", "고정 – 회귀 – 도약", "회귀 – 도약 – 고정"], "ans": 0, "exp": "A=고정(Fixation), B=도약(Saccade), C=회귀(Regression)!"}, {"id": "S4_4", "type": "mc", "topic": "13강·스키마", "q": "Bartlett의 「유령의 전쟁」 실험에서 영국 참가자들이 원주민 이야기를 자기 문화의 서사 형식과 다르게 기억하는 근본 이유는?", "opts": ["청력이 약해 단어를 잘못 들었기 때문", "텍스트 자체에 자신의 전형적인 서술 구조(스키마)를 부여해 인과관계를 찾고 명시되지 않은 동기를 추론하기 때문", "20시간이 지나면 상황 모델이 완전히 사라지고 표면구조만 남기 때문", "it-분열문이 너무 많이 쓰였기 때문"], "ans": 1, "exp": "슬라이드 p.7: 텍스트 자체에 전형적인 서술 구조를 부여함으로써 인과관계를 찾고 명시되지 않은 등장인물의 동기를 추론하기 때문입니다."}, {"id": "S4_5", "type": "mc", "topic": "13강·구조사상", "q": "비행기 추락 ‘생존자’ 문제와 ‘모세의 착각’이 공통으로 입증하는 상황 모델의 특성은?", "opts": ["상황별 배경지식이 자동 활성화되어, 상황 모델이 개별 단어의 어휘 의미를 무시하고 스키마 슬롯에 사상할 수 있다.", "모든 단어는 문맥과 무관하게 사전적 의미 그대로만 처리된다.", "의미적 유사성이 낮을수록 착각이 강하게 일어난다.", "텍스트는 상황 모델 구축에 아무 지침도 제공하지 않는다."], "ans": 0, "exp": "두 사례 모두 텍스트가 배경지식을 자동 활성화하고, 활성화된 상황 모델이 개별 단어의 어휘 의미를 덮어쓸 만큼 강력함을 보여줍니다."}, {"id": "S4_6", "type": "mc", "topic": "13강·초점이론", "q": "다음 중 담화에서 특정 개념(예: ashtray, mayor)의 초점과 접근성을 높이는 장치로 슬라이드에 제시된 것들로만 묶인 것은?", "opts": ["it-분열문, 소리의 크기(강세), 부정관사 this", "논항 중복, 단순화, 도약 억제", "before 접속사, 정교화, 상황 필수성", "동화, 첨예화, 거시규칙"], "ans": 0, "exp": "13강 슬라이드 p.17~19 초점 강화 3종 세트: ① it-분열문(유표적 구조), ② 소리의 크기(구어 강세), ③ 부정관사 this!"}, {"id": "S4_7", "type": "mc", "topic": "14강·5차원", "q": "사건인덱싱 모델의 5가지 차원과 대표 실험/예시가 잘못 연결된 것은?", "opts": ["시간(Time) — Zwaan(1996) 모리스 미술관 ‘한 시간/하루 후’ & Claus & Kelter(2006) ‘5분/3시간 다툼’", "공간(Space) — 윌버의 연구센터(리셉션→도서관→실험실) 이동", "동기(Motivation) — 지미(Jimmy)의 자전거 목표 성공 vs 실패 Think aloud", "인과성(Causation) — Bartlett의 ‘유령의 전쟁’ 바다표범→고기잡이 동화"], "ans": 3, "exp": "‘유령의 전쟁’은 13강 스키마 실험이고, 14강 인과성 대표 예시는 Linus 안전 담요, 신데렐라, 티미의 멍 3조건입니다!"}, {"id": "S4_8", "type": "mc", "topic": "14강·인과기억", "q": "티미의 멍 실험(고·중·저 응집성)과 정교화(Elaboration) 조건의 결과를 종합한 설명으로 옳은 것은?", "opts": ["일반 읽기 조건에서는 중간 응집성(②)의 기억 수행도가 가장 높으며, 두 문장 사이에 들어갈 문장을 직접 쓰는 정교화 조건에서는 고·중·저 모두 비슷하게 잘 기억한다.", "일반 읽기 조건에서는 높은 응집성(①)의 기억이 가장 높고, 정교화 조건에서는 24시간 뒤 모두 잊는다.", "낮은 응집성(③)은 교량추론이 가장 많이 일어나 기억 수행도가 1등이다.", "정교화 조건은 높은 응집성 문장에만 효과가 있다."], "ans": 0, "exp": "일반 조건 기억: ② > ① ≒ ③ (처리 깊이) / 정교화 조건: 고·중·저 모두 동일하게 잘 기억하며 24시간 후에도 즉시 테스트 수준 유지!"}, {"id": "S4_9", "type": "mc", "topic": "안구운동", "q": "안구운동추적기법에서 문장·담화 수준의 의미 통합이나 통사적 재분석의 어려움을 가장 잘 반영하는 후기 처리 지표는?", "opts": ["회귀(Regression) 빈도 및 총읽기시간", "최초고정시간(First fixation duration)", "단어 건너뛰기(Skipping) 비율", "음소 길이"], "ans": 0, "exp": "회귀 빈도와 총읽기시간(및 회귀경로시간)은 후기 의미 통합·재분석 부담을 잘 반영합니다."}, {"id": "S4_10", "type": "ox", "topic": "13강·모세의착각", "q": "‘아담은 방주에 종류별로 몇 마리의 동물을 태웠나요?’보다 ‘모세는 방주에 종류별로 몇 마리의 동물을 태웠나요?’에서 착각이 더 잘 일어나는 이유는 모세가 노아와 공유하는 의미적 공통점이 더 많기 때문이다.", "ans": "O", "exp": "O! 슬라이드 p.14: 의도한 단어(노아)와 의미적 공통점을 많이 공유할수록(모세 vs 아담) 모세의 착각 가능성이 커집니다."}, {"id": "S4_11", "type": "ox", "topic": "14강·공유인덱스", "q": "Zwaan, Langston et al.(1995)의 황제와 세 딸 이야기 실험에서 이야기를 읽지 않은 통제 집단도 ‘끌기(dragging)’와 ‘울기(crying)’를 ‘걷기(walking)’와 ‘울기(crying)’보다 훨씬 자주 같은 상자에 넣었다.", "ans": "X", "exp": "X! 이야기를 읽지 않은 피험자들은 두 쌍을 함께 넣을 가능성이 같았고, 이야기를 읽은 피험자들만 ‘끌기–울기’를 훨씬 더 자주 묶었습니다."}, {"id": "S4_12", "type": "ox", "topic": "14강·주인공차원", "q": "사건인덱싱 모델에서 독자는 등장인물의 시각적 관점뿐 아니라 감정 상태(Terri)와 성격적 측면(Carrol)까지 상황 모델에 모델링해 이후 행동을 추론한다.", "ans": "O", "exp": "O! 14강 p.34~37의 주인공(Protagonists) 차원 3가지 핵심: 시각적 관점(Bower & Morrow), 감정 상태(Terri), 성격적 측면(Carrol)."}, {"id": "S4_13", "type": "short", "topic": "13강·초점이론", "q": "구조-사상 및 초점이론에서 이야기의 등장인물이 상황 모델 내에서 차지하는 정신적 자리 표시자를 무엇이라 하는가?", "ansText": "토큰 (Token)", "keywords": ["토큰", "token"], "exp": "토큰(Token)! 초점이 맞춰진 토큰에 이야기의 다른 정보를 연결하기가 더 쉬워집니다."}, {"id": "S4_14", "type": "short", "topic": "14강·정교화", "q": "티미의 멍 실험에서 두 주요 문장 사이에 ‘들어갈 수 있는’ 문장을 직접 쓰게 하여 응집성 수준과 무관하게 24시간 후에도 높은 회상을 보인 조건을 (     ) 조건이라 한다.", "ansText": "정교화 (Elaboration)", "keywords": ["정교화", "elaboration"], "exp": "정교화(Elaboration) 조건!"}, {"id": "S4_15", "type": "short", "topic": "14강·인과성", "q": "신데렐라가 결혼한 뒤 새엄마와 언니들의 행방처럼, 서사의 핵심 흐름에서 벗어나 기억에 덜 남는 사건을 설명할 때 대비되는 핵심 개념은 ‘(        ) 사슬’이다.", "ansText": "중심 인과 사슬", "keywords": ["중심인과", "인과"], "exp": "중심 인과 사슬(Central causal chain)!"}]}};
+const quizState = {};
+Object.keys(SETS).forEach(k => {
+  quizState[k] = { title: SETS[k].title, items: SETS[k].items, answers: {}, retryIds: null };
+});
 
 function switchTab(name) {
-  ["study","recent","all"].forEach(k => {
-    document.getElementById("pane" + k[0].toUpperCase() + k.slice(1)).classList.toggle("hidden", k !== name);
-    document.getElementById("tab" + k[0].toUpperCase() + k.slice(1)).classList.toggle("active", k === name);
+  ["study","set1","set2","set3","set4"].forEach(k => {
+    document.getElementById("pane_" + k).classList.toggle("hidden", k !== name);
+    document.getElementById("tab_" + k).classList.toggle("active", k === name);
   });
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -561,28 +239,38 @@ function reveal(el) {
   if (document.body.classList.contains("blind-mode")) el.classList.toggle("revealed");
 }
 
-function renderQuiz(mode) {
-  const st = quizState[mode];
-  const listEl = document.getElementById(mode === "recent" ? "listRecent" : "listAll");
+function renderSet(key) {
+  const st = quizState[key];
+  const pane = document.getElementById("pane_" + key);
+  const total = st.items.length;
+  const done = Object.keys(st.answers).length;
+  const ok = Object.values(st.answers).filter(a => a.ok).length;
+  const pct = Math.round((done / total) * 100);
+
   const shown = st.retryIds ? st.items.filter(q => st.retryIds.includes(q.id)) : st.items;
-  listEl.innerHTML = "";
+
+  let html = `<div class="score-bar">
+    <div class="score-main">${st.title}: ${done} / ${total} 완료 (정답 ${ok})</div>
+    <div style="display:flex; gap:6px;">
+      <button class="pill-btn amber" onclick="retryWrong('${key}')">오답만</button>
+      <button class="pill-btn ghost" onclick="resetSet('${key}')">초기화</button>
+    </div>
+    <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+  </div>`;
 
   if (shown.length === 0) {
-    listEl.innerHTML = `<div class="card" style="text-align:center; padding:28px;">
-      <div style="font-size:16px; font-weight:800; margin-bottom:6px;">틀린 문제가 없습니다! 🎉</div>
-      <div class="sub">초기화 버튼을 눌러 전체를 다시 풀어볼 수 있어요.</div>
+    html += `<div class="card" style="text-align:center; padding:26px;">
+      <div style="font-size:16px; font-weight:800; margin-bottom:5px;">틀린 문제가 없습니다! 🎉</div>
+      <div class="sub">초기화를 눌러 다시 풀어보거나 다음 세트로 이동하세요.</div>
     </div>`;
-    updateScore(mode);
+    pane.innerHTML = html;
     return;
   }
 
   shown.forEach((q, i) => {
     const rec = st.answers[q.id];
-    const card = document.createElement("div");
-    card.className = "q-card";
     const typeLabel = q.type === "mc" ? "4지선다" : (q.type === "ox" ? "OX" : "단답형");
     const badgeCls = q.type === "mc" ? "blue" : (q.type === "ox" ? "purple" : "amber");
-
     let bodyHtml = "";
     if (q.type === "mc") {
       const nums = ["①","②","③","④"];
@@ -592,7 +280,7 @@ function renderQuiz(mode) {
           if (idx === q.ans) cls += " correct";
           else if (idx === rec.pick) cls += " wrong";
         }
-        return `<button class="${cls}" ${rec ? "disabled" : ""} onclick="answerMC('${mode}','${q.id}',${idx})">${nums[idx]} ${opt}</button>`;
+        return `<button class="${cls}" ${rec ? "disabled" : ""} onclick="answerMC('${key}','${q.id}',${idx})">${nums[idx]} ${opt}</button>`;
       }).join("") + `</div>`;
     } else if (q.type === "ox") {
       bodyHtml = `<div class="opts ox">` + ["O","X"].map(val => {
@@ -601,25 +289,23 @@ function renderQuiz(mode) {
           if (val === q.ans) cls += " correct";
           else if (val === rec.pick) cls += " wrong";
         }
-        return `<button class="${cls}" ${rec ? "disabled" : ""} onclick="answerOX('${mode}','${q.id}','${val}')">${val}</button>`;
+        return `<button class="${cls}" ${rec ? "disabled" : ""} onclick="answerOX('${key}','${q.id}','${val}')">${val}</button>`;
       }).join("") + `</div>`;
     } else {
-      const val = rec ? (rec.input || "") : "";
+      const val = rec ? (rec.input || "").replace(/"/g, "&quot;") : "";
       bodyHtml = `<div class="short-wrap">
-        <input class="short-input" id="in_${mode}_${q.id}" type="text" value="${val.replace(/"/g,'&quot;')}" placeholder="답 입력 (또는 바로 확인)" ${rec ? "disabled" : ""} />
-        <button class="pill-btn primary" ${rec ? "disabled" : ""} onclick="answerShort('${mode}','${q.id}',false)">채점</button>
-        <button class="pill-btn ghost" ${rec ? "disabled" : ""} onclick="answerShort('${mode}','${q.id}',true)">정답 보기</button>
+        <input class="short-input" id="in_${key}_${q.id}" type="text" value="${val}" placeholder="답 입력 (또는 정답 보기)" ${rec ? "disabled" : ""} />
+        <button class="pill-btn primary" ${rec ? "disabled" : ""} onclick="answerShort('${key}','${q.id}',false)">채점</button>
+        <button class="pill-btn ghost" ${rec ? "disabled" : ""} onclick="answerShort('${key}','${q.id}',true)">정답 보기</button>
       </div>`;
     }
-
     let expHtml = "";
     if (rec) {
       const cls = rec.peek ? "info" : (rec.ok ? "ok" : "no");
       const head = rec.peek ? `💡 정답: ${q.ansText}` : (rec.ok ? `⭕ 정답!${q.ansText ? " (" + q.ansText + ")" : ""}` : `❌ 오답!${q.ansText ? " 정답: " + q.ansText : ""}`);
       expHtml = `<div class="exp-box ${cls}"><strong>${head}</strong><br>${q.exp}</div>`;
     }
-
-    card.innerHTML = `
+    html += `<div class="q-card">
       <div class="q-meta">
         <span class="badge ${badgeCls}" style="margin:0;">${typeLabel} · ${q.topic}</span>
         <span class="sub">Q${i + 1}</span>
@@ -627,71 +313,54 @@ function renderQuiz(mode) {
       <div class="q-text">${q.q}</div>
       ${bodyHtml}
       ${expHtml}
-    `;
-    listEl.appendChild(card);
+    </div>`;
   });
-  updateScore(mode);
+  pane.innerHTML = html;
 }
 
-function updateScore(mode) {
-  const st = quizState[mode];
-  const total = st.items.length;
-  const done = Object.keys(st.answers).length;
-  const ok = Object.values(st.answers).filter(a => a.ok).length;
-  const title = mode === "recent" ? "최근 2강 집중" : "전체 모의";
-  document.getElementById(mode === "recent" ? "scoreRecent" : "scoreAll").textContent =
-    `${title}: ${done} / ${total} 완료 (정답 ${ok})`;
-  document.getElementById(mode === "recent" ? "progRecent" : "progAll").style.width =
-    `${Math.round((done / total) * 100)}%`;
+function answerMC(key, id, idx) {
+  const q = quizState[key].items.find(x => x.id === id);
+  quizState[key].answers[id] = { pick: idx, ok: idx === q.ans };
+  renderSet(key);
 }
-
-function answerMC(mode, id, idx) {
-  const q = quizState[mode].items.find(x => x.id === id);
-  quizState[mode].answers[id] = { pick: idx, ok: idx === q.ans };
-  renderQuiz(mode);
+function answerOX(key, id, val) {
+  const q = quizState[key].items.find(x => x.id === id);
+  quizState[key].answers[id] = { pick: val, ok: val === q.ans };
+  renderSet(key);
 }
-function answerOX(mode, id, val) {
-  const q = quizState[mode].items.find(x => x.id === id);
-  quizState[mode].answers[id] = { pick: val, ok: val === q.ans };
-  renderQuiz(mode);
-}
-function answerShort(mode, id, peek) {
-  const q = quizState[mode].items.find(x => x.id === id);
-  const el = document.getElementById(`in_${mode}_${id}`);
+function answerShort(key, id, peek) {
+  const q = quizState[key].items.find(x => x.id === id);
+  const el = document.getElementById(`in_${key}_${id}`);
   const raw = (el ? el.value : "").trim();
   const norm = raw.toLowerCase().replace(/\s+/g, "");
   let ok = false;
   if (!peek && norm.length > 0) {
     if (q.keywords.length >= 4) {
-      const hits = q.keywords.filter(k => norm.includes(k)).length;
-      ok = hits >= 4;
-    } else if (q.keywords.length === 2) {
+      ok = q.keywords.filter(k => norm.includes(k)).length >= 4;
+    } else if (q.keywords.length === 2 && !["모세","상황필수성","유표","토큰","정교화","중심인과"].includes(q.keywords[0])) {
       ok = q.keywords.every(k => norm.includes(k));
     } else {
       ok = q.keywords.some(k => norm.includes(k));
     }
   }
-  quizState[mode].answers[id] = { input: raw, ok, peek };
-  renderQuiz(mode);
+  quizState[key].answers[id] = { input: raw, ok, peek };
+  renderSet(key);
 }
-
-function retryWrong(mode) {
-  const st = quizState[mode];
+function retryWrong(key) {
+  const st = quizState[key];
   const wrongIds = st.items.filter(q => st.answers[q.id] && !st.answers[q.id].ok).map(q => q.id);
   if (wrongIds.length === 0) { alert("아직 틀린 문제가 없어요!"); return; }
   st.retryIds = wrongIds;
   wrongIds.forEach(id => delete st.answers[id]);
-  renderQuiz(mode);
+  renderSet(key);
+}
+function resetSet(key) {
+  quizState[key].answers = {};
+  quizState[key].retryIds = null;
+  renderSet(key);
 }
 
-function resetQuiz(mode) {
-  quizState[mode].answers = {};
-  quizState[mode].retryIds = null;
-  renderQuiz(mode);
-}
-
-renderQuiz("recent");
-renderQuiz("all");
+["set1","set2","set3","set4"].forEach(renderSet);
 </script>
 </body>
 </html>
