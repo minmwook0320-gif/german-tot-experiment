@@ -221,12 +221,12 @@
   <!-- SETUP -->
   <section id="screenSetup" class="card">
     <h1>독철 조 독일어 통합 실험 설정 (v5.0 최종 확정본)</h1>
-    <p class="muted">교수님 피드백 5가지 + 조원 예비테스트 피드백(그림 재노출 통제, 영어 수준 기록, 제약 셔플, 분수 표기, 아이콘 개선)을 반영했습니다.</p>
+    <p class="muted">교수님 피드백 5가지 + 조원 예비테스트 피드백(영어 수준 기록, 제약 셔플, 분수 표기, 아이콘·A2 어휘 보완, Wug 20쌍 확대)을 반영했습니다.</p>
 
     <div class="info-banner">
       <strong>Part 1 · 독일어 그림 이름 대기 (영어 동계어 24문항: A1 20 + A2 4 · 약 8분)</strong><br>
       • 관사(성) 제외, 영어와 발음이 유사한 독일어 단어 24개 · 참여자는 버튼 없이 <strong>그림만 보며 무조건 입 밖으로 발화</strong>, 진행자가 기록<br>
-      • <strong>2단계 (그림 재노출 완벽 통제)</strong>: 24문항을 1단계 결과별로 50:50 분할 → <strong>조건 A(영어 이름 말하기 12장)</strong> vs <strong>조건 B(비언어 크기 판단 12장: 한 손에 들 수 있나요?)</strong><br>
+      • <strong>2단계 (영어 이름 대기)</strong>: 1단계 미인출 문항을 50:50 분할 → <strong>조건 A(영어 경유)</strong>는 영어로 이름 대기, <strong>조건 B(통제·무경유)</strong>는 2단계 생략<br>
       • <strong>3단계 (독일어 재시도)</strong>: 1단계 미인출 문항 전체(맴돔·오답·모름)를 다시 시도 (결과 화면에서 <strong>맴돔 전용</strong>과 <strong>전체 미인출</strong> 분리 집계)<br><br>
       <strong>Part 2 · 독일어 복수형 Wug 테스트 (가상어 20문항 → 실제 베이스 단어 20문항 · 약 7분)</strong><br>
       • 같은 복수 규칙이 연속으로 나오지 않도록 제약 무작위 제시 · 점화 방지를 위해 <strong>가상어 먼저 → 실제 베이스 단어 나중</strong> 순서로 진행
@@ -234,7 +234,7 @@
 
     <div class="grid-2" style="margin-top:16px;">
       <div>
-        <label for="pid">참여자 번호 (익명 코드 · 홀/짝으로 2단계 순서 자동 교차)</label>
+        <label for="pid">참여자 번호 (익명 코드)</label>
         <input id="pid" type="text" value="P01" placeholder="예: P01" />
       </div>
       <div>
@@ -297,7 +297,7 @@
       <button class="btn-outline" onclick="openPreview()">문항·허용답안 미리보기 (Part 1 동계어 26 + Part 2 Wug 20쌍)</button>
     </div>
     <p class="muted" style="margin-top:10px;">
-      Part 1 진행자 단축키: <strong>1</strong>=정확히 말함(통제: 예) · <strong>2</strong>=입에서 맴돔(통제: 아니오) · <strong>3</strong>=모름 · <strong>4</strong>=오답(다른 단어) · <strong>Space</strong>=일시정지
+      Part 1 진행자 단축키: <strong>1</strong>=정확히 말함 · <strong>2</strong>=입에서 맴돔 · <strong>3</strong>=모름 · <strong>4</strong>=오답(다른 단어) · <strong>Space</strong>=일시정지
     </p>
   </section>
 
@@ -367,10 +367,6 @@
         <button class="btn-slate exp-btn" id="btnP1No" onclick="logP1('unknown')">모름 [3]</button>
         <button class="btn-danger exp-btn" id="btnP1Wrong" onclick="logP1('wrong')">오답(다른 단어) [4]</button>
         <button class="btn-outline exp-btn hidden" id="btnP1LateOk" onclick="logP1('success', true)" style="font-size:12px; color:#991b1b;">※ 시간 내 발화(예외)</button>
-      </div>
-      <div class="exp-btn-row hidden" id="ctrlBtnRow">
-        <button class="btn-primary exp-btn" onclick="logCtrl('yes')" style="background:#7c3aed;">예 — 한 손에 들 수 있음 [1]</button>
-        <button class="btn-slate exp-btn" onclick="logCtrl('no')">아니오 — 들 수 없음 [2]</button>
       </div>
     </div>
 
@@ -490,9 +486,7 @@ const P2_ITEMS = [{"id": "W01", "rule": "-e", "art": "der", "indef": "ein", "wug
 const state = {
   participant: {},
   runPart: "both",
-  phase: "setup", // p1_prac | p1_s1 | p1_s2_en | p1_s2_ctrl | p1_s3 | p1_verify | p2_wug | p2_base | results
-  s2BlockOrder: ["p1_s2_en", "p1_s2_ctrl"],
-  s2BlockIdx: 0,
+  phase: "setup", // p1_prac | p1_s1 | p1_s2_en | p1_s3 | p1_verify | p2_wug | p2_base | results
   queue: [],
   idx: 0,
   p1Recs: {},
@@ -668,18 +662,11 @@ async function startExperiment() {
   const runPart = document.getElementById("runPart").value;
   const limitSec = Math.max(3, Math.min(15, Number(document.getElementById("timeLimit").value) || 5));
 
-  // Counterbalance Step 2 block order by numeric parity of PID (odd -> EN first, even -> CTRL first)
-  const numMatch = pid.match(/\d+/);
-  const pidNum = numMatch ? parseInt(numMatch[0], 10) : 1;
-  state.s2BlockOrder = (pidNum % 2 === 1) ? ["p1_s2_en", "p1_s2_ctrl"] : ["p1_s2_ctrl", "p1_s2_en"];
-  state.s2BlockIdx = 0;
-
   state.runPart = runPart;
   state.useMic = document.getElementById("optMic").checked && (runPart !== "part2");
   state.timerLimitMs = limitSec * 1000;
   state.participant = {
     pid, exp, months, level, enLevel, enNote, runPart, limitSec,
-    s2OrderLabel: state.s2BlockOrder[0] === "p1_s2_en" ? "영어→비언어통제" : "비언어통제→영어",
     startedAt: new Date().toISOString()
   };
 
@@ -694,16 +681,19 @@ async function startExperiment() {
   else openIntro("p1_prac");
 }
 
-// Stratified 50/50 split of ALL 24 items across each Step 1 outcome (Simi #5)
+// Stratified 50/50 split of Step 1 non-success items (en_cue vs control_no_en); Step 1 success items serve as English fillers (baseline)
 function assignP1Stage2() {
-  const buckets = ["linger", "wrong", "unknown", "success"];
-  let toggle = 0; // ensures global balance 12 vs 12 even with odd bucket counts
-  buckets.forEach(st => {
+  const failBuckets = ["linger", "wrong", "unknown"];
+  let toggle = 0;
+  failBuckets.forEach(st => {
     const arr = shuffle(Object.values(state.p1Recs).filter(r => r.s1_status === st));
     arr.forEach(r => {
-      r.s2_cond = (toggle % 2 === 0) ? "en_cue" : "control_visual";
+      r.s2_cond = (toggle % 2 === 0) ? "en_cue" : "control_no_en";
       toggle++;
     });
+  });
+  Object.values(state.p1Recs).forEach(r => {
+    if (r.s1_status === "success") r.s2_cond = "baseline";
   });
 }
 
@@ -733,21 +723,15 @@ function openIntro(phase) {
     note.textContent = "진행자 단축키: 1=정확히 말함 / 2=입에서 맴돔 / 3=모름 / 4=오답(다른 단어)";
     updateHeader("Part 1 · 1단계", 0, 24);
   } else if (phase === "p1_s2_en") {
-    const enList = Object.values(state.p1Recs).filter(r => r.s2_cond === "en_cue");
+    const s2List = Object.values(state.p1Recs).filter(r => r.s2_cond !== "control_no_en");
+    const cueN = Object.values(state.p1Recs).filter(r => r.s2_cond === "en_cue").length;
+    const ctrlN = Object.values(state.p1Recs).filter(r => r.s2_cond === "control_no_en").length;
     badge.className = "stage-badge en";
-    badge.textContent = `Part 1 · 2단계 (${state.s2BlockIdx + 1}/2): 영어 이름 대기 (${enList.length}문항)`;
+    badge.textContent = `Part 1 · 2단계 영어 (${s2List.length}문항)`;
     title.textContent = "Part 1 (2단계): 영어 그림 이름 대기";
-    script.innerHTML = `“이번에는 화면에 나오는 그림의 이름을 <strong>영어(English)</strong>로 바로 소리 내어 말씀해 주세요.”`;
-    note.textContent = `[진행자 참고] 조건 A(영어 경유) ${enList.length}문항 · 단축키 1=정확 / 2=맴돔 / 3=모름 / 4=오답`;
-    updateHeader("Part 1 · 2단계(영어)", 0, enList.length);
-  } else if (phase === "p1_s2_ctrl") {
-    const ctrlList = Object.values(state.p1Recs).filter(r => r.s2_cond === "control_visual");
-    badge.className = "stage-badge ctrl";
-    badge.textContent = `Part 1 · 2단계 (${state.s2BlockIdx + 1}/2): 그림 크기 판단 (${ctrlList.length}문항)`;
-    title.textContent = "Part 1 (2단계): 그림 크기 판단 (간단한 시각 과제)";
-    script.innerHTML = `“이번에는 그림 속 물건의 이름을 말하지 마시고, 실제 크기를 떠올렸을 때 <strong>‘한 손에 들 수 있는 크기인가요?’</strong>에 대해 <strong>‘예’</strong> 또는 <strong>‘아니오’</strong>로만 답해 주세요!”`;
-    note.textContent = `[진행자 참고] 조건 B(비언어 통제 · 그림 재노출 통제) ${ctrlList.length}문항 · 단축키 1=예 / 2=아니오`;
-    updateHeader("Part 1 · 2단계(통제)", 0, ctrlList.length);
+    script.innerHTML = `“수고하셨어요! 이제 2단계에서는 화면에 나오는 그림의 이름을 <strong>영어(English)</strong>로 바로 소리 내어 말씀해 주세요.”`;
+    note.textContent = `[진행자 참고] 1단계 미인출 ${cueN + ctrlN}건 → 조건 A(영어 경유) ${cueN}건 / 조건 B(통제·무경유 생략) ${ctrlN}건 자동 분할 완료 · 단축키 1=정확 / 2=맴돔 / 3=모름 / 4=오답`;
+    updateHeader("Part 1 · 2단계(영어)", 0, s2List.length);
   } else if (phase === "p1_s3") {
     const retries = Object.values(state.p1Recs).filter(r => r.s1_status !== "success");
     const lingN = retries.filter(r => r.s1_status === "linger").length;
@@ -758,7 +742,7 @@ function openIntro(phase) {
       note.textContent = "";
     } else {
       script.innerHTML = `“아까 1단계에서 바로 나오지 않았던 그림 <strong>${retries.length}장</strong>을 다시 보여 드릴게요. 지금 <strong>독일어 단어</strong>가 떠오르면 바로 말씀해 주세요! (관사 생략)”`;
-      note.textContent = `[진행자 참고] 1단계 미인출 전체 ${retries.length}건(입에서 맴돔 ${lingN}건 포함) · 조건 A(영어 경유)와 조건 B(비언어 통제)가 무작위 제시됩니다.`;
+      note.textContent = `[진행자 참고] 1단계 미인출 전체 ${retries.length}건(입에서 맴돔 ${lingN}건 포함) · 조건 A(영어 경유)와 조건 B(통제·무경유)가 무작위 제시됩니다.`;
     }
     updateHeader("Part 1 · 3단계", 0, retries.length);
   } else if (phase === "p2_wug") {
@@ -788,12 +772,8 @@ function beginStage() {
     state.queue = shuffle(P1_ITEMS.filter(x => x.phase === "main"));
     showOnly("screenP1"); renderP1Trial();
   } else if (state.phase === "p1_s2_en") {
-    state.queue = shuffle(Object.values(state.p1Recs).filter(r => r.s2_cond === "en_cue").map(r => r.item));
-    if (state.queue.length === 0) { advanceAfterS2Block(); return; }
-    showOnly("screenP1"); renderP1Trial();
-  } else if (state.phase === "p1_s2_ctrl") {
-    state.queue = shuffle(Object.values(state.p1Recs).filter(r => r.s2_cond === "control_visual").map(r => r.item));
-    if (state.queue.length === 0) { advanceAfterS2Block(); return; }
+    state.queue = shuffle(Object.values(state.p1Recs).filter(r => r.s2_cond !== "control_no_en").map(r => r.item));
+    if (state.queue.length === 0) { openIntro("p1_s3"); return; }
     showOnly("screenP1"); renderP1Trial();
   } else if (state.phase === "p1_s3") {
     state.queue = shuffle(Object.values(state.p1Recs).filter(r => r.s1_status !== "success").map(r => r.item));
@@ -805,15 +785,6 @@ function beginStage() {
   } else if (state.phase === "p2_base") {
     state.queue = shuffleNoAdjacentRule(P2_ITEMS);
     showOnly("screenP2"); renderP2Trial();
-  }
-}
-
-function advanceAfterS2Block() {
-  state.s2BlockIdx++;
-  if (state.s2BlockIdx < state.s2BlockOrder.length) {
-    openIntro(state.s2BlockOrder[state.s2BlockIdx]);
-  } else {
-    openIntro("p1_s3");
   }
 }
 
@@ -834,10 +805,6 @@ function renderP1Trial() {
   document.getElementById("lingerPanel").classList.add("hidden");
   document.getElementById("expDock").classList.remove("hidden");
   document.getElementById("ansBlurChip").classList.remove("open");
-
-  const isCtrl = state.phase === "p1_s2_ctrl";
-  document.getElementById("expBtnRow").classList.toggle("hidden", isCtrl);
-  document.getElementById("ctrlBtnRow").classList.toggle("hidden", !isCtrl);
 
   const item = state.queue[state.idx];
   const cur = state.idx + 1, total = state.queue.length;
@@ -872,15 +839,7 @@ function renderP1Trial() {
     state.timerStart = performance.now();
     startMicMonitor();
     updateHeader("Part 1 · 2단계(영어)", cur, total);
-  } else if (state.phase === "p1_s2_ctrl") {
-    badge.className = "stage-badge ctrl";
-    badge.textContent = "Part 1 · 2단계 (크기 판단 · 통제)";
-    cue.textContent = "실제 물건은 ‘한 손에 들 수 있는 크기’인가요?";
-    subCue.textContent = "물건 이름은 말하지 마시고, ‘예’ 또는 ‘아니오’로만 소리 내어 답해 주세요.";
-    tBox.classList.add("hidden");
-    state.timerStart = performance.now();
-    startMicMonitor();
-    updateHeader("Part 1 · 2단계(통제)", cur, total);
+
   } else if (state.phase === "p1_s3") {
     badge.textContent = "Part 1 · 3단계 (독일어 재시도)";
     cue.textContent = "지금 이 그림의 독일어 단어가 떠오르나요? (관사 생략)";
@@ -968,16 +927,6 @@ function logP1(status, lateOverride = false) {
   }
 }
 
-function logCtrl(ans) {
-  if (state.phase !== "p1_s2_ctrl") return;
-  const rt = Math.round(performance.now() - state.timerStart);
-  const item = state.queue[state.idx];
-  const rec = state.p1Recs[item.id];
-  rec.s2_status = ans === "yes" ? "ctrl_yes" : "ctrl_no";
-  rec.s2_rt = rt;
-  nextP1();
-}
-
 function openLingerPanel() {
   document.getElementById("expDock").classList.add("hidden");
   document.getElementById("lingerPanel").classList.remove("hidden");
@@ -1018,10 +967,9 @@ function nextP1() {
   if (state.phase === "p1_prac") openIntro("p1_s1");
   else if (state.phase === "p1_s1") {
     assignP1Stage2();
-    state.s2BlockIdx = 0;
-    openIntro(state.s2BlockOrder[0]);
+    openIntro("p1_s2_en");
   }
-  else if (state.phase === "p1_s2_en" || state.phase === "p1_s2_ctrl") advanceAfterS2Block();
+  else if (state.phase === "p1_s2_en") openIntro("p1_s3");
   else if (state.phase === "p1_s3") openP1Verify();
 }
 
@@ -1037,7 +985,7 @@ function openP1Verify() {
     r.s4_verified = true;
     const row = document.createElement("div");
     row.className = "verify-item";
-    const condTxt = r.s2_cond === "en_cue" ? "조건 A (영어 경유)" : "조건 B (비언어 통제)";
+    const condTxt = r.s2_cond === "en_cue" ? "조건 A (영어 경유)" : "조건 B (통제·무경유)";
     row.innerHTML = `
       <img src="${r.item.imgData}" alt="${r.item.korean}" />
       <div style="flex:1;">
@@ -1174,17 +1122,17 @@ function computeP1Stats() {
   // Core (valid linger only)
   const lingCue = ling.filter(r => r.s2_cond === "en_cue");
   const lingCueEnOk = lingCue.filter(r => r.s2_status === "success");
-  const lingCtrl = ling.filter(r => r.s2_cond === "control_visual");
+  const lingCtrl = ling.filter(r => r.s2_cond === "control_no_en");
 
   // Secondary (all Step 1 non-success: valid linger + wrong + unknown)
   const failed = all.filter(r => r.s1_status !== "success" && !(r.s1_status === "linger" && r.s4_verified === false));
   const failCue = failed.filter(r => r.s2_cond === "en_cue");
   const failCueEnOk = failCue.filter(r => r.s2_status === "success");
   const failCueEnNo = failCue.filter(r => r.s2_status !== "success");
-  const failCtrl = failed.filter(r => r.s2_cond === "control_visual");
+  const failCtrl = failed.filter(r => r.s2_cond === "control_no_en");
 
-  // All Step 2 English trials (12 items)
-  const allEn = all.filter(r => r.s2_cond === "en_cue");
+  // All Step 2 English trials (en_cue + baseline fillers)
+  const allEn = all.filter(r => r.s2_cond !== "control_no_en");
   const allEnOkN = allEn.filter(r => r.s2_status === "success").length;
 
   const firstG = ling.filter(r => r.lng_first);
@@ -1275,7 +1223,7 @@ function showResults() {
   const p = state.participant;
   document.getElementById("resPid").textContent = p.pid;
   document.getElementById("resMeta").textContent =
-    `진행자: ${p.exp} · 독일어 ${p.months}개월 (${p.level}) · 영어 수준: ${p.enLevel}${p.enNote ? " (" + p.enNote + ")" : ""} · 2단계 순서: ${p.s2OrderLabel} · 실행모드: ${p.runPart}`;
+    `진행자: ${p.exp} · 독일어 ${p.months}개월 (${p.level}) · 영어 수준: ${p.enLevel}${p.enNote ? " (" + p.enNote + ")" : ""} · 실행모드: ${p.runPart}`;
 
   const hasP1 = state.runPart !== "part2";
   const hasP2 = state.runPart !== "part1";
@@ -1291,7 +1239,7 @@ function showResults() {
     const s1 = computeP1Stats();
     document.getElementById("p1Kpis").innerHTML = `
       <div class="kpi"><div class="k-label">1단계 독일어 분포 (24문항)</div><div class="k-val">맴돔 ${s1.ling_n}건</div><div class="k-sub">성공 ${s1.ok_n} · 맴돔 ${s1.ling_n} · 오답 ${s1.wrong_n} · 모름 ${s1.unk_n}</div></div>
-      <div class="kpi"><div class="k-label">2단계 영어 인출률 (전체 12문항)</div><div class="k-val">${fmtPctFrac(s1.allEnRate, s1.allEnOk_n, s1.allEn_n)}</div><div class="k-sub">영어 수준 자기평가: ${p.enLevel}</div></div>
+      <div class="kpi"><div class="k-label">2단계 영어 인출률 (제시 전체)</div><div class="k-val">${fmtPctFrac(s1.allEnRate, s1.allEnOk_n, s1.allEn_n)}</div><div class="k-sub">영어 수준 자기평가: ${p.enLevel}</div></div>
       <div class="kpi"><div class="k-label">[핵심] 맴돔 3단계 해소율</div><div class="k-val">${fmtPct(s1.resRate_cue)} vs ${fmtPct(s1.resRate_ctrl)}</div><div class="k-sub">영어경유 ${s1.lingResCueOk}/${s1.cue_n} (영어성공시 ${s1.lingResCueEnOk}/${s1.cueEnOk_n}) · 통제 ${s1.lingResCtrlOk}/${s1.ctrl_n}</div></div>
       <div class="kpi"><div class="k-label">[보조] 전체 미인출 3단계 재인출률</div><div class="k-val">${fmtPct(s1.failResRate_cue)} vs ${fmtPct(s1.failResRate_ctrl)}</div><div class="k-sub">영어경유 ${s1.failResCueOk}/${s1.failCue_n} (영어성공시 ${s1.failResCueEnOk}/${s1.failCueEnOk_n}) · 통제 ${s1.failResCtrlOk}/${s1.failCtrl_n}</div></div>
     `;
@@ -1299,19 +1247,19 @@ function showResults() {
       renderMiniChart("[Part 1 핵심] '입에서 맴돔' 3단계 독일어 해소율", [
         { label: "영어경유(전체)", sub: "조건 A", num: s1.lingResCueOk, den: s1.cue_n, val: s1.resRate_cue, color: "#2563eb" },
         { label: "영어성공 문항만", sub: "조건 A 중 영어O", num: s1.lingResCueEnOk, den: s1.cueEnOk_n, val: s1.resRate_cueEnOk, color: "#0284c7" },
-        { label: "비언어 통제", sub: "조건 B(크기판단)", num: s1.lingResCtrlOk, den: s1.ctrl_n, val: s1.resRate_ctrl, color: "#9333ea" },
+        { label: "통제(무경유)", sub: "조건 B(2단계 생략)", num: s1.lingResCtrlOk, den: s1.ctrl_n, val: s1.resRate_ctrl, color: "#9333ea" },
       ]) +
       renderMiniChart("[Part 1 보조] 1단계 미인출 전체 3단계 재인출률", [
         { label: "영어경유(영어O)", sub: "영어 인출 성공", num: s1.failResCueEnOk, den: s1.failCueEnOk_n, val: s1.failResRate_cueEnOk, color: "#2563eb" },
         { label: "영어경유(영어X)", sub: "영어 자체 모름", num: s1.failResCueEnNo, den: s1.failCueEnNo_n, val: s1.failResRate_cueEnNo, color: "#94a3b8" },
-        { label: "비언어 통제", sub: "조건 B(크기판단)", num: s1.failResCtrlOk, den: s1.failCtrl_n, val: s1.failResRate_ctrl, color: "#9333ea" },
+        { label: "통제(무경유)", sub: "조건 B(2단계 생략)", num: s1.failResCtrlOk, den: s1.failCtrl_n, val: s1.failResRate_ctrl, color: "#9333ea" },
       ]);
     const tbl1 = document.getElementById("p1Table");
     const b1 = st => st === "success" ? `<span class="tag tag-ok">성공</span>` : (st === "linger" ? `<span class="tag tag-mid">맴돔</span>` : (st === "wrong" ? `<span class="tag tag-wrong">오답</span>` : (st === "unknown" ? `<span class="tag tag-no">모름</span>` : (st === "ctrl_yes" ? `<span class="tag tag-ctrl">통제:예</span>` : (st === "ctrl_no" ? `<span class="tag tag-ctrl">통제:아니오</span>` : "-")))));
     let h1 = `<thead><tr><th>ID</th><th>독일어</th><th>영어</th><th>1단계(독)</th><th>발화시작</th><th>발화메모</th><th>2단계조건</th><th>2단계응답</th><th>3단계(독)</th><th>유효</th></tr></thead><tbody>`;
     Object.values(state.p1Recs).forEach(r => {
-      const cond = r.s2_cond === "en_cue" ? `<span class="tag tag-cue">영어경유</span>` : `<span class="tag tag-ctrl">비언어통제</span>`;
-      h1 += `<tr><td>${r.item.id}</td><td>${r.item.german}</td><td>${r.item.english}</td><td>${b1(r.s1_status)}</td><td>${r.s1_voiceOnset ? (r.s1_voiceOnset/1000).toFixed(2)+"s" : "-"}</td><td>${r.lng_speech || "-"}</td><td>${cond}</td><td>${b1(r.s2_status)}</td><td>${b1(r.s3_status)}</td><td>${r.s1_status === "linger" ? (r.s4_verified !== false ? "O" : "X") : "-"}</td></tr>`;
+      const cond = r.s2_cond === "en_cue" ? `<span class="tag tag-cue">영어경유</span>` : (r.s2_cond === "control_no_en" ? `<span class="tag tag-ctrl">통제(무경유)</span>` : "기저선");
+      h1 += `<tr><td>${r.item.id}</td><td>${r.item.german}</td><td>${r.item.english}</td><td>${b1(r.s1_status)}</td><td>${r.s1_voiceOnset ? (r.s1_voiceOnset/1000).toFixed(2)+"s" : "-"}</td><td>${r.lng_speech || "-"}</td><td>${cond}</td><td>${r.s2_cond === "control_no_en" ? "생략" : b1(r.s2_status)}</td><td>${b1(r.s3_status)}</td><td>${r.s1_status === "linger" ? (r.s4_verified !== false ? "O" : "X") : "-"}</td></tr>`;
     });
     tbl1.innerHTML = h1 + "</tbody>";
   }
@@ -1366,21 +1314,21 @@ function dlCsv(name, rows) {
 function downloadP1Csv() {
   const p = state.participant;
   const rows = [[
-    "참여자ID","진행자","독일어개월","독일어자기평가","영어자기평가","영어메모","2단계순서","제한시간초",
+    "참여자ID","진행자","독일어개월","독일어자기평가","영어자기평가","영어메모","제한시간초",
     "문항ID","수준CEFR","독일어","영어동계어","한국어","독일어음절",
     "1단계_독일어","1단계_RT_ms","1단계_발화시작_ms","1단계_시간초과","맴돔_첫글자","맴돔_첫글자정답","맴돔_음절","맴돔_음절정답","맴돔_발화메모",
     "2단계_배정조건","2단계_응답","2단계_RT_ms","3단계_독일어재시도","3단계_RT_ms","4단계_유효여부"
   ]];
   Object.values(state.p1Recs).forEach(r => {
-    const cond = r.s2_cond === "en_cue" ? "조건A_영어경유" : "조건B_비언어통제";
+    const cond = r.s2_cond === "en_cue" ? "조건A_영어경유" : (r.s2_cond === "control_no_en" ? "조건B_통제무경유" : "기저선");
     rows.push([
-      p.pid, p.exp, p.months, p.level, p.enLevel, p.enNote, p.s2OrderLabel, p.limitSec,
+      p.pid, p.exp, p.months, p.level, p.enLevel, p.enNote, p.limitSec,
       r.item.id, r.item.cefr || 'A1', r.item.german, r.item.english, r.item.korean, r.item.deSyllables,
       r.s1_status || "", r.s1_rt || "", r.s1_voiceOnset || "", r.s1_timeout ? "O" : "X",
       r.lng_first || "", r.lng_first ? (r.lng_first === r.item.firstLetter ? "O" : "X") : "",
       r.lng_syl || "", r.lng_syl ? ((Number(r.lng_syl) === r.item.deSyllables || (r.lng_syl === "3" && r.item.deSyllables >= 3)) ? "O" : "X") : "",
       r.lng_speech || "", cond,
-      r.s2_status || "", r.s2_rt || "",
+      r.s2_cond === "control_no_en" ? "생략" : (r.s2_status || ""), r.s2_rt || "",
       r.s3_status || "", r.s3_rt || "",
       r.s1_status === "linger" ? (r.s4_verified !== false ? "O" : "X") : ""
     ]);
@@ -1414,7 +1362,7 @@ function downloadSummaryCsv() {
   const s2 = state.runPart !== "part1" ? computeP2Stats() : {};
   const rows = [
     [
-      "참여자ID","진행자","독일어개월","독일어자기평가","영어자기평가","영어메모","2단계순서","실행모드",
+      "참여자ID","진행자","독일어개월","독일어자기평가","영어자기평가","영어메모","실행모드",
       "P1_성공","P1_유효맴돔","P1_오답","P1_모름","P1_2단계영어정답률(%)",
       "P1_맴돔_영어경유수","P1_맴돔_통제수","P1_맴돔해소율_영어경유(%)","P1_맴돔해소율_영어성공시(%)","P1_맴돔해소율_통제(%)",
       "P1_전체미인출_영어경유수","P1_전체미인출_통제수","P1_전체미인출재인출_영어경유(%)","P1_전체미인출재인출_영어성공시(%)","P1_전체미인출재인출_통제(%)",
@@ -1423,7 +1371,7 @@ function downloadSummaryCsv() {
       "P2_Wug_-e(%)","P2_Wug_-en(%)","P2_Wug_-er(%)","P2_Wug_-s(%)","P2_-s선택횟수(20중)","P2_비s문항중_-s선택횟수(15중)"
     ],
     [
-      p.pid, p.exp, p.months, p.level, p.enLevel, p.enNote, p.s2OrderLabel, p.runPart,
+      p.pid, p.exp, p.months, p.level, p.enLevel, p.enNote, p.runPart,
       s1.ok_n ?? "", s1.ling_n ?? "", s1.wrong_n ?? "", s1.unk_n ?? "", s1.allEnRate ?? "",
       s1.cue_n ?? "", s1.ctrl_n ?? "", s1.resRate_cue ?? "", s1.resRate_cueEnOk ?? "", s1.resRate_ctrl ?? "",
       s1.failCue_n ?? "", s1.failCtrl_n ?? "", s1.failResRate_cue ?? "", s1.failResRate_cueEnOk ?? "", s1.failResRate_ctrl ?? "",
@@ -1438,15 +1386,10 @@ function downloadSummaryCsv() {
 
 // Experimenter keyboard shortcuts for Part 1
 document.addEventListener("keydown", e => {
-  if (!["p1_prac", "p1_s1", "p1_s2_en", "p1_s2_ctrl", "p1_s3"].includes(state.phase)) return;
+  if (!["p1_prac", "p1_s1", "p1_s2_en", "p1_s3"].includes(state.phase)) return;
   if (document.activeElement && ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
   if (document.getElementById("screenP1").classList.contains("hidden")) return;
   if (!document.getElementById("expDock").classList.contains("hidden")) {
-    if (state.phase === "p1_s2_ctrl") {
-      if (e.key === "1") logCtrl("yes");
-      else if (e.key === "2") logCtrl("no");
-      return;
-    }
     if (e.key === "1" && !state.timedOut) logP1("success");
     else if (e.key === "2") logP1("linger");
     else if (e.key === "3") logP1("unknown");
